@@ -40,12 +40,6 @@ Revista de Electrónica, Diseño 3D, Micropython, Arduino, Orange Pi, HTML5...
 * [Datasheets de los sensores INA219, INA226 y ACS712](https://github.com/jorts64/CheapChip/tree/main/003/Taller)
 *  [Ejemplo uso ACS712 (Luis Llamas)](https://www.luisllamas.es/arduino-intensidad-consumo-electrico-acs712/)
 
-## Terminal Linux
-
-* [Documentacion Espeak](https://espeak.sourceforge.net/index.html)
-* [piper-tts en GitHub](https://github.com/OHF-Voice/piper1-gpl)
-* [Muestra de voz Espeak](https://espeak.sourceforge.net/samples.html)
-* [Muestras de voz de piper-TTs](https://rhasspy.github.io/piper-samples/#es_ES-carlfm-x_low)
 
 ## Proyectos: Xarxa detectora d’incendis forestals
 
