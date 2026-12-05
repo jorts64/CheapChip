@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Codificador de canciones MicroPython</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+    color: #222;
+    margin: 0;
+    padding: 20px;
+}
+.container {
+    max-width: 1000px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+}
+h1 { color: #1769aa; }
+input, select, button {
+    padding: 9px;
+    margin: 4px;
+    border-radius: 5px;
+    border: 1px solid #bbb;
+}
+button {
+    background: #1769aa;
+    color: white;
+    cursor: pointer;
+}
+button:hover { background: #0d4778; }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+}
+th { background: #1769aa; color: white; }
+textarea {
+    width: 100%;
+    box-sizing: border-box;
+    height: 130px;
+    margin-top: 10px;
+    font-family: monospace;
+}
+.controls {
+    background: #f5f8fc;
+    padding: 12px;
+    border-radius: 8px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>🎵 Codificador de canciones</h1>
+<p>
+Generador de secuencias hexadecimales compatibles
+con MicroPython para LOLIN S2 Mini.
+</p>
+
+<h3>1. Datos del villancico</h3>
+
+<label>Nombre:</label>
+<input id="nombre" value="Mi nueva canción" size="30">
+
+<label>Velocidad PICAXE:</label>
+<input id="velocidad" type="number" value="3" min="1" max="20">
+
+<h3>2. Añadir una nota</h3>
+
+<div class="controls">
+
+<label>Nota:</label>
+<select id="nota">
+    <option value="0">Do (C)</option>
+    <option value="1">Do# (C#)</option>
+    <option value="2">Re (D)</option>
+    <option value="3">Re# (D#)</option>
+    <option value="4">Mi (E)</option>
+    <option value="5">Fa (F)</option>
+    <option value="6">Fa# (F#)</option>
+    <option value="7">Sol (G)</option>
+    <option value="8">Sol# (G#)</option>
+    <option value="9">La (A)</option>
+    <option value="10">La# (A#)</option>
+    <option value="11">Si (B)</option>
+    <option value="12">Silencio</option>
+</select>
+
+<label>Duración:</label>
+<select id="duracion">
+    <option value="0">Redonda (x8)</option>
+    <option value="1">Blanca (x4)</option>
+    <option value="2">Negra (x2)</option>
+    <option value="3" selected>Corchea (x1)</option>
+</select>
+
+<label>Octava:</label>
+<select id="octava">
+    <option value="2">Baja (x1)</option>
+    <option value="0">Media (x2)</option>
+    <option value="1">Alta (x4)</option>
+</select>
+
+<button onclick="agregarNota()">➕ Añadir nota</button>
+</div>
+
+<h3>3. Secuencia musical</h3>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Nota</th>
+<th>Duración</th>
+<th>Octava</th>
+<th>Hexadecimal</th>
+<th>Acciones</th>
+</tr>
+</thead>
+<tbody id="tabla"></tbody>
+</table>
+
+<button onclick="agregarNota()">➕ Añadir</button>
+<button onclick="borrarTodo()">🗑 Borrar todo</button>
+
+<h3>4. Código hexadecimal generado</h3>
+
+<textarea id="hexadecimal" readonly></textarea>
+
+<button onclick="copiarHex()">📋 Copiar hexadecimal</button>
+
+<h3>5. Código para MicroPython</h3>
+
+<textarea id="codigo" readonly></textarea>
+
+<button onclick="copiarCodigo()">📋 Copiar código Python</button>
+
+<button onclick="descargar()">💾 Descargar .py</button>
+
+</div>
+
+<script>
+
+const notas = [
+    "Do", "Do#", "Re", "Re#", "Mi", "Fa",
+    "Fa#", "Sol", "Sol#", "La", "La#", "Si",
+    "Silencio"
+];
+
+const duraciones = [8, 4, 2, 1];
+
+const octavas = {
+    2: "Baja (x1)",
+    0: "Media (x2)",
+    1: "Alta (x4)",
+    3: "Reservada"
+};
+
+let secuencia = [];
+
+// Codificación del byte musical
+function codificar(nota, duracion, octava) {
+    return (duracion << 6) |
+           (octava << 4) |
+           nota;
+}
+
+function agregarNota() {
+
+    const nota = parseInt(
+        document.getElementById("nota").value
+    );
+
+    const duracion = parseInt(
+        document.getElementById("duracion").value
+    );
+
+    const octava = parseInt(
+        document.getElementById("octava").value
+    );
+
+    secuencia.push({
+        nota: nota,
+        duracion: duracion,
+        octava: octava
+    });
+
+    actualizar();
+}
+
+function eliminarNota(i) {
+    secuencia.splice(i, 1);
+    actualizar();
+}
+
+function mover(i, direccion) {
+
+    const nuevo = i + direccion;
+
+    if (nuevo < 0 || nuevo >= secuencia.length)
+        return;
+
+    const temporal = secuencia[i];
+
+    secuencia[i] = secuencia[nuevo];
+
+    secuencia[nuevo] = temporal;
+
+    actualizar();
+}
+
+function borrarTodo() {
+
+    if (confirm("¿Eliminar toda la canción?")) {
+        secuencia = [];
+        actualizar();
+    }
+}
+
+function actualizar() {
+
+    const tabla = document.getElementById("tabla");
+
+    tabla.innerHTML = "";
+
+    let hex = [];
+
+    secuencia.forEach((item, i) => {
+
+        const valor = codificar(
+            item.nota,
+            item.duracion,
+            item.octava
+        );
+
+        const hexadecimal =
+            "$" + valor.toString(16).toUpperCase().padStart(2, "0");
+
+        hex.push(hexadecimal);
+
+        const fila = document.createElement("tr");
+
+        fila.innerHTML = `
+            <td>${i + 1}</td>
+            <td>${notas[item.nota]}</td>
+            <td>x${duraciones[item.duracion]}</td>
+            <td>${octavas[item.octava]}</td>
+            <td>${hexadecimal}</td>
+            <td>
+                <button onclick="mover(${i},-1)">↑</button>
+                <button onclick="mover(${i},1)">↓</button>
+                <button onclick="eliminarNota(${i})">✖</button>
+            </td>
+        `;
+
+        tabla.appendChild(fila);
+    });
+
+    const cadena = hex.join(",");
+
+    document.getElementById("hexadecimal").value =
+        cadena;
+
+    generarCodigo(cadena);
+}
+
+function generarCodigo(cadena) {
+
+    const nombre = document.getElementById("nombre").value;
+
+    const velocidad = document.getElementById("velocidad").value;
+
+    // Escapar comillas y caracteres especiales
+    const nombreSeguro = JSON.stringify(nombre);
+
+    const cadenaSegura = JSON.stringify(cadena);
+
+    const codigo =
+`(
+    ${nombreSeguro},
+    ${velocidad},
+    ${cadenaSegura}
+)`;
+
+    document.getElementById("codigo").value =
+        codigo;
+}
+
+function copiarHex() {
+
+    copiar(
+        document.getElementById("hexadecimal").value
+    );
+}
+
+function copiarCodigo() {
+
+    copiar(
+        document.getElementById("codigo").value
+    );
+}
+
+async function copiar(texto) {
+
+    try {
+        await navigator.clipboard.writeText(texto);
+        alert("¡Copiado al portapapeles!");
+    } catch (e) {
+        const area = document.createElement("textarea");
+        area.value = texto;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand("copy");
+        area.remove();
+        alert("¡Copiado!");
+    }
+}
+
+function descargar() {
+
+    const codigo = document.getElementById("codigo").value;
+
+    const archivo = new Blob(
+        [codigo],
+        { type: "text/plain;charset=utf-8" }
+    );
+
+    const enlace = document.createElement("a");
+
+    enlace.href = URL.createObjectURL(archivo);
+
+    enlace.download = "nueva_cancion.py";
+
+    enlace.click();
+
+    URL.revokeObjectURL(enlace.href);
+}
+
+document.getElementById("nombre").addEventListener(
+    "input", actualizar
+);
+
+document.getElementById("velocidad").addEventListener(
+    "input", actualizar
+);
+
+actualizar();
+
+</script>
+
+</body>
+</html>
