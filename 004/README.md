@@ -21,5 +21,8 @@ Revista de Electrónica, Diseño 3D, Micropython, Arduino, Orange Pi, HTML5...
 * [xmas06.py](https://github.com/jorts64/CheapChip/blob/main/004/MicroPython/xmas06.py)
 * [xmas06b.py](https://github.com/jorts64/CheapChip/blob/main/004/MicroPython/xmas06b.py) Modificación para 2 tiras de leds neopixel con diferente ordenación de componentes (RGB GRB)
 
+## Luces psicodélicas
+
+* [xmas10.py](https://github.com/jorts64/CheapChip/blob/main/004/MicroPython/xmas10.py)
 
 
