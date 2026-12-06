@@ -3,6 +3,8 @@ Revista de Electrónica, Diseño 3D, Micropython, Arduino, Orange Pi, HTML5...
 
 # Número 4 Especial Navidad 2026
 
+# Sistema de reproducción de villancicos con luces integradas
+
 ## Versiones previas
 
 * [xmas01.py](https://github.com/jorts64/CheapChip/blob/main/004/MicroPython/xmas01.py) 
