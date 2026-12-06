@@ -11,6 +11,7 @@ Revista de Electrónica, Diseño 3D, Micropython, Arduino, Orange Pi, HTML5...
 ## HTML: Codificador notas Picaxe
 
 * [picaxeTuneEncoder](https://github.com/jorts64/CheapChip/blob/main/003/MicroPython/sht30.py)
+* [Versión operativa en jorts.net](https://www.jorts.net/cheapchip/004/picaxeTuneEncoder.html)
 
 ## Reproductor I2S con leds 
 
@@ -25,4 +26,8 @@ Revista de Electrónica, Diseño 3D, Micropython, Arduino, Orange Pi, HTML5...
 
 * [xmas10.py](https://github.com/jorts64/CheapChip/blob/main/004/MicroPython/xmas10.py)
 
+## OpenSCAD: adornos navideños
 
+* [Custom Ornament Medallion Snowflake 2](https://www.thingiverse.com/thing:3271554/files)
+* [Christmas Tree Stand](https://www.thingiverse.com/thing:6880637)
+* [Xmas 2014 - Ornament Collection](https://www.thingiverse.com/thing:608882)
