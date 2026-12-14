@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+<title>LOLIN S2 MINI</title>
+<link rel="stylesheet"
+      href="/css/style.css">
+</head>
+<body>
+<div class="container">
+    <h1>LOLIN S2 MINI</h1>
+    <div class="main-layout">
+        <div class="cards-column">
+            <section class="card">
+                <h2>GPIO 12 — PWM</h2>
+                <div class="pwm-value">
+                    <span id="pwmValue">{{PWM:12}}</span> %
+                </div>
+                <input
+                    type="range"
+                    id="pwmSlider"
+                    min="0"
+                    max="100"
+                    value="{{PWM:12}}"
+                    oninput="setPWM(this.value)"
+                >
+                <div class="range-labels">
+                    <span>0 %</span>
+                    <span>100 %</span>
+                </div>
+            </section>
+            <section class="card">
+                <h2>GPIO 11 — Salida digital</h2>
+                <div class="buttons">
+                    <button
+                        id="gpioOn"
+                        onclick="setGPIO11(1)">
+                        ON
+                    </button>
+                    <button
+                        id="gpioOff"
+                        onclick="setGPIO11(0)">
+                        OFF
+                    </button>
+                </div>
+                <p>
+                    Estado:
+                    <strong id="gpio11">
+                        {{GPIO:11}}
+                    </strong>
+                </p>
+            </section>
+            <section class="card">
+                <h2>GPIO 1 — ADC</h2>
+                <div class="adc-value">
+                    <span id="adcValue">
+                        {{ADC:1}}
+                    </span>
+                </div>
+                <p>
+                    Tensión aproximada:
+                    <strong>
+                        <span id="adcVoltage">
+                            {{ADCV:1}}
+                        </span>
+                        V
+                    </strong>
+                </p>
+            </section>
+            <section class="card">
+                <h2>Entradas</h2>
+                <p>
+                    GPIO 4:
+                    <strong id="gpio4">{{GPIO:4}}</strong>
+                </p>
+                <p>
+                    GPIO 5:
+                    <strong id="gpio5">{{GPIO:5}}</strong>
+                </p>
+                <p>
+                    GPIO 6:
+                    <strong id="gpio6">{{GPIO:6}}</strong>
+                </p>
+            </section>
+            <section class="card">
+                <h2>Sistema</h2>
+                <p>
+                    IP:
+                    <strong>{{IP}}</strong>
+                </p>
+                <p>
+                    Temperatura:
+                    <strong>{{TEMP}} °C</strong>
+                </p>
+                <p>
+                    Uptime:
+                    <strong>{{UPTIME}}</strong>
+                </p>
+            </section>
+        </div>
+        <div class="image-column">
+            <img src="/img/webserver.png"
+                 alt="Esquema del servidor web LOLIN S2 MINI">
+        </div>
+    </div>
+</div>
+<script src="/js/app.js"></script>
+</body>
+</html>

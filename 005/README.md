@@ -1,0 +1,41 @@
+# CheapChip
+Revista de Electrónica, Diseño 3D, Micropython, Arduino, Orange Pi, HTML5...
+
+# Número 5 Enero 2027
+
+## Micropython con S2 mini: Servidor web  con acceso al hardware
+
+
+
+## HTML: Interfície web para el S2 mini
+
+
+
+## TFT ST7789 con encoder EC11 
+
+* [Vídeo demostración](https://www.facebook.com/reel/1837641560805936)
+* [Librería MicroPython para S2 mini](https://github.com/jorts64/MicroPythonLibrariesS2mini/tree/main/TFT%20ST7789%20con%20encoder%20EC11)
+* [Port de la librería para OPiZ3](https://github.com/jorts64/ST7789-EC11-wOP-Python-OPiZ3)
+* [test1_st7789_ec11.py](https://github.com/jorts64/MicroPythonLibrariesS2mini/blob/main/TFT%20ST7789%20con%20encoder%20EC11/examples/test1_st7789_ec11.py)
+* [test2_st7789_ec11.py](https://github.com/jorts64/MicroPythonLibrariesS2mini/blob/main/TFT%20ST7789%20con%20encoder%20EC11/examples/test2_st7789_ec11.py)
+* [test3_st7789_ec11.py](https://github.com/jorts64/MicroPythonLibrariesS2mini/blob/main/TFT%20ST7789%20con%20encoder%20EC11/examples/test3_st7789_ec11.py)
+
+
+
+## Orange Pi Zero 3: Cómo crear tu propio servidor Wiki para tu Intranet
+
+
+
+## HTML5
+
+
+
+## Taller: Medición de intensidades con GND común
+
+
+
+## Proyectos: Xarxa detectora d’incendis forestals
+
+
+
+

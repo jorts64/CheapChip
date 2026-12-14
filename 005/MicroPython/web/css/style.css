@@ -1,0 +1,117 @@
+body
+{
+    font-family: sans-serif;
+    margin: 0;
+    background: #eeeeee;
+}
+
+.container
+{
+    max-width: 700px;
+    margin: auto;
+    padding: 20px;
+}
+
+.card
+{
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+h1
+{
+    margin-bottom: 30px;
+}
+
+h2
+{
+    margin-top: 0;
+}
+
+input[type=range]
+{
+    width: 100%;
+}
+
+.pwm-value
+{
+    font-size: 40px;
+    text-align: center;
+    margin: 20px;
+}
+
+.adc-value
+{
+    font-size: 40px;
+    text-align: center;
+    margin: 20px;
+}
+
+.range-labels
+{
+    display: flex;
+    justify-content: space-between;
+}
+
+.buttons
+{
+    display: flex;
+    gap: 10px;
+}
+
+button
+{
+    padding: 12px 30px;
+    font-size: 18px;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button.active
+{
+    font-weight: bold;
+}
+
+
+/* Distribución en dos columnas */
+.main-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+/* Columna de tarjetas */
+.cards-column {
+    min-width: 0;
+}
+
+/* Columna de imagen */
+.image-column {
+    position: sticky;
+    top: 20px;
+    text-align: center;
+}
+
+.image-column img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+}
+
+/* Adaptación a móviles */
+@media (max-width: 768px) {
+    .main-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .image-column {
+        position: static;
+    }
+}
