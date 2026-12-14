@@ -5,10 +5,15 @@ Revista de Electrónica, Diseño 3D, Micropython, Arduino, Orange Pi, HTML5...
 
 ## Micropython con S2 mini: Servidor web  con acceso al hardware
 
+* [webserver.py](https://github.com/jorts64/CheapChip/blob/main/005/MicroPython/webserver.py)
+
 
 
 ## HTML: Interfície web para el S2 mini
 
+* [index.html](https://github.com/jorts64/CheapChip/blob/main/005/MicroPython/web/index.html)
+* [app.js](https://github.com/jorts64/CheapChip/blob/main/005/MicroPython/web/js/app.js)
+* [style.css](https://github.com/jorts64/CheapChip/blob/main/005/MicroPython/web/css/style.css)
 
 
 ## TFT ST7789 con encoder EC11 
