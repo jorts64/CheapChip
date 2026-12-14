@@ -1,4 +1,4 @@
-# CheapChip
+# Cheap Chip
 Revista de Electrónica, Diseño 3D, Micropython, Arduino, Orange Pi, HTML5...
 
 # Número 4 Especial Navidad 2026
