@@ -27,11 +27,11 @@ Revista de Electrónica, Diseño 3D, Micropython, Arduino, Orange Pi, HTML5...
 
 
 
-## Orange Pi Zero 3: Cómo crear tu propio servidor Wiki para tu Intranet
+## Orange Pi Zero 3: visor de fotos 
+
+* [visor_menu.py](https://github.com/jorts64/CheapChip/blob/main/005/OPiZ3/visor_menu.py)
 
 
-
-## HTML5
 
 
 
