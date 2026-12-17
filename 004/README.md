@@ -3,6 +3,14 @@ Revista de Electrónica, Diseño 3D, Micropython, Arduino, Orange Pi, HTML5...
 
 # Número 4 Especial Navidad 2026
 
+[Versión Pantalla](http://www.jorts.net/cheapchip/004/CheapChip-004.pdf)
+
+[![](miniatura-004.png)](http://www.jorts.net/cheapchip/004/CheapChip-004.pdf)
+
+[Versión Folleto](http://www.jorts.net/cheapchip/004/CheapChip-004-folleto.pdf)
+
+[![](miniatura-004-folleto.png)](http://www.jorts.net/cheapchip/004/CheapChip-004-folleto.pdf)
+
 # Sistema de reproducción de villancicos con luces integradas
 
 ## Versiones previas

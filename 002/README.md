@@ -3,6 +3,14 @@ Revista de Electrónica, Diseño 3D, Micropython, Arduino, Orange Pi, HTML5...
 
 # Número 2 Noviembre 2026
 
+[Versión Pantalla](http://www.jorts.net/cheapchip/002/CheapChip-002.pdf)
+
+[![](miniatura-002.png)](http://www.jorts.net/cheapchip/002/CheapChip-002.pdf)
+
+[Versión Folleto](http://www.jorts.net/cheapchip/002/CheapChip-002-folleto.pdf)
+
+[![](miniatura-002-folleto.png)](http://www.jorts.net/cheapchip/002/CheapChip-002-folleto.pdf)
+
 ## Micropython con S2 mini
 
 * [SOS.py](https://github.com/jorts64/CheapChip/blob/main/002/MicroPython/SOS.py)
