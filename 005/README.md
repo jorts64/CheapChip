@@ -35,8 +35,15 @@ Revista de Electrónica, Diseño 3D, Micropython, Arduino, Orange Pi, HTML5...
 
 
 
-## Taller: Medición de intensidades con GND común
+## Taller: F.A. ATX reciclada (II)
 
+* [Watimetro.ino]()
+
+
+## OpenSCAD:  módulos F.A ATX
+
+* [powerNeg6V9V.scad]()
+* [power3V3-5V-12V.scad]()
 
 
 ## Proyectos: Robot teledirigido con ruedas Mecanum
