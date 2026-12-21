@@ -39,8 +39,8 @@ Revista de Electrónica, Diseño 3D, Micropython, Arduino, Orange Pi, HTML5...
 
 
 
-## Proyectos: Xarxa detectora d’incendis forestals
+## Proyectos: Robot teledirigido con ruedas Mecanum
 
-
+* [Memoria del TR](https://www.jorts.net/treballs/TRs/LaiaGuimera.pdf)
 
 
