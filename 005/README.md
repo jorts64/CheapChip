@@ -3,6 +3,16 @@ Revista de Electrónica, Diseño 3D, Micropython, Arduino, Orange Pi, HTML5...
 
 # Número 5 Enero 2027
 
+Versión Pantalla](http://www.jorts.net/cheapchip/005/CheapChip-005.pdf)
+
+[![](miniatura-005.png)](http://www.jorts.net/cheapchip/005/CheapChip-005.pdf)
+
+[Versión Folleto](http://www.jorts.net/cheapchip/005/CheapChip-005-folleto.pdf)
+
+[![](miniatura-005-folleto.png)](http://www.jorts.net/cheapchip/005/CheapChip-005-folleto.pdf)
+
+
+
 ## Micropython con S2 mini: Servidor web  con acceso al hardware
 
 * [webserver.py](https://github.com/jorts64/CheapChip/blob/main/005/MicroPython/webserver.py)
