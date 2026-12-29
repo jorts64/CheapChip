@@ -1,0 +1,122 @@
+{
+  "format": "velxio-project",
+  "version": 1,
+  "exportedAt": "2026-12-29T09:03:31.650Z",
+  "name": "morse-buzzer",
+  "boards": [
+    {
+      "id": "lolin-s3-mini",
+      "boardKind": "lolin-s3-mini",
+      "x": 50,
+      "y": 50,
+      "activeFileGroupId": "group-lolin-s3-mini",
+      "languageMode": "micropython",
+      "serialBaudRate": 0
+    }
+  ],
+  "fileGroups": {
+    "group-lolin-s3-mini": [
+      {
+        "name": "main.py",
+        "content": "# Ver artículo publicado en el #2 de la revista Cheap Chip\n# https://www.jorts.net/cheapchip/002/\n\nfrom machine import Pin, PWM\nimport time\n\nbuzzer = PWM(Pin(2))\nbuzzer.freq(2000)       # 2 kHz\n\n# unidad de tiempo: duración de punto y\n# de separación entre señales\nut = 0.1  \n# espacio entre letras 3ut = ut + 2ut\nut2 = 2*ut\n# Duración de raya\nut3 = 3*ut\n# espacio entre palabras 7Ut = ut + 6ut\nut7 = 6*ut\nwhile True:\n    for i in range(3):\n        buzzer.duty(512)\n        time.sleep(ut)\n        buzzer.duty(0)\n        time.sleep(ut)\n\n    time.sleep(ut2)\n\n    for i in range(3):\n        buzzer.duty(512)\n        time.sleep(ut3)\n        buzzer.duty(0)\n        time.sleep(ut)\n\n    time.sleep(ut2)\n\n    for i in range(3):\n        buzzer.duty(512)\n        time.sleep(ut)\n        buzzer.duty(0)\n        time.sleep(ut)\n\n    time.sleep(ut7)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "grove_passive_buzzer_1798319356974_uqxvcg9sp",
+      "metadataId": "grove-passive-buzzer",
+      "x": 66.04597234365224,
+      "y": -130.0006673536835,
+      "properties": {}
+    }
+  ],
+  "wires": [
+    {
+      "waypoints": [
+        {
+          "x": 0.04479112760552038,
+          "y": 176.75
+        },
+        {
+          "x": 0.04479112760552038,
+          "y": -132.86270156936524
+        },
+        {
+          "x": 118.04597234365224,
+          "y": -132.86270156936524
+        }
+      ],
+      "id": "wire-1798319370493",
+      "start": {
+        "componentId": "lolin-s3-mini",
+        "pinName": "3V",
+        "x": 56.05,
+        "y": 176.75
+      },
+      "end": {
+        "componentId": "grove_passive_buzzer_1798319356974_uqxvcg9sp",
+        "pinName": "VCC",
+        "x": 118.04597234365224,
+        "y": -110.5006673536835
+      },
+      "color": "#cc0000",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 222.59710640612556,
+          "y": -110.5006673536835
+        },
+        {
+          "x": 222.59710640612556,
+          "y": 164.05
+        }
+      ],
+      "id": "wire-1798319395225",
+      "start": {
+        "componentId": "grove_passive_buzzer_1798319356974_uqxvcg9sp",
+        "pinName": "GND",
+        "x": 129.04597234365224,
+        "y": -110.5006673536835
+      },
+      "end": {
+        "componentId": "lolin-s3-mini",
+        "pinName": "GND.1",
+        "x": 170.35,
+        "y": 164.05
+      },
+      "color": "#8B4513",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 22.717681155980216,
+          "y": 100.55
+        },
+        {
+          "x": 22.717681155980216,
+          "y": -110.5006673536835
+        }
+      ],
+      "id": "wire-1798319429896",
+      "start": {
+        "componentId": "lolin-s3-mini",
+        "pinName": "2",
+        "x": 56.05,
+        "y": 100.55
+      },
+      "end": {
+        "componentId": "grove_passive_buzzer_1798319356974_uqxvcg9sp",
+        "pinName": "SIG",
+        "x": 96.04597234365224,
+        "y": -110.5006673536835
+      },
+      "color": "#22c55e",
+      "autoRouted": false
+    }
+  ],
+  "activeBoardId": "lolin-s3-mini"
+}

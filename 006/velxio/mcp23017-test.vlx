@@ -1,0 +1,1781 @@
+{
+  "format": "velxio-project",
+  "version": 1,
+  "exportedAt": "2026-12-29T09:01:05.602Z",
+  "name": "mcp23017-test",
+  "boards": [
+    {
+      "id": "lolin-s3-mini",
+      "boardKind": "lolin-s3-mini",
+      "x": 45.0528646613072,
+      "y": 59.84214411021787,
+      "activeFileGroupId": "group-lolin-s3-mini",
+      "languageMode": "micropython",
+      "serialBaudRate": 0
+    }
+  ],
+  "fileGroups": {
+    "group-lolin-s3-mini": [
+      {
+        "name": "main.py",
+        "content": "# Ver artículo publicado en el #1 de la revista Cheap Chip\n# https://www.jorts.net/cheapchip/001/\n\nfrom machine import Pin, I2C\nimport time\n\n# -----------------------------\n# Configuración I2C\n# -----------------------------\nSDA_PIN = 35\nSCL_PIN = 36\nMCP23017_ADDR = 0x20\n\ni2c = I2C(\n    0,\n    scl=Pin(SCL_PIN),\n    sda=Pin(SDA_PIN),\n    freq=400000\n)\n\n# -----------------------------\n# Registros MCP23017\n# -----------------------------\nIODIRA = 0x00   # Dirección GPIOA\nIODIRB = 0x01   # Dirección GPIOB\nGPIOA  = 0x12   # Estado GPIOA\nGPIOB  = 0x13   # Estado GPIOB\n\n# -----------------------------\n# Configurar:\n# Puerto A = salidas\n# Puerto B = entradas\n# -----------------------------\ni2c.writeto_mem(MCP23017_ADDR, IODIRA, b'\\x00')\ni2c.writeto_mem(MCP23017_ADDR, IODIRB, b'\\xFF')\n\nprint(\"MCP23017 iniciado\")\n\n# -----------------------------\n# Bucle principal\n# -----------------------------\nwhile True:\n    # Leer Port B\n    estado_b = i2c.readfrom_mem(MCP23017_ADDR, GPIOB, 1)[0]\n\n    # Copiar Port B -> Port A\n    i2c.writeto_mem(MCP23017_ADDR, GPIOA, bytes([estado_b]))\n\n    time.sleep_ms(10)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "pro_mcp23017_1798315058514_6c1szupxv",
+      "metadataId": "pro-mcp23017",
+      "x": 304.01800302527835,
+      "y": 303.6489410070723,
+      "properties": {}
+    },
+    {
+      "id": "pushbutton_6mm_1798315364040_ctkght1jc",
+      "metadataId": "pushbutton-6mm",
+      "x": 522.3954626001994,
+      "y": 6.094527903865867,
+      "properties": {
+        "color": "red",
+        "pressed": false,
+        "label": "",
+        "xray": false
+      }
+    },
+    {
+      "id": "pushbutton_6mm_1798316967054_1rjov4fj9",
+      "metadataId": "pushbutton-6mm",
+      "x": 522.5028129028226,
+      "y": 43.170521055335435,
+      "properties": {
+        "color": "red",
+        "pressed": false,
+        "label": "",
+        "xray": false
+      }
+    },
+    {
+      "id": "pushbutton_6mm_1798316990766_ufy99cor8",
+      "metadataId": "pushbutton-6mm",
+      "x": 522.7916861599082,
+      "y": 117.91883151453803,
+      "properties": {
+        "color": "red",
+        "pressed": false,
+        "label": "",
+        "xray": false
+      }
+    },
+    {
+      "id": "pushbutton_6mm_1798316998573_w6zejxm7j",
+      "metadataId": "pushbutton-6mm",
+      "x": 522.7936774146112,
+      "y": 80.76866571122889,
+      "properties": {
+        "color": "red",
+        "pressed": false,
+        "label": "",
+        "xray": false
+      }
+    },
+    {
+      "id": "pushbutton_6mm_1798317070049_f6g3w9og5",
+      "metadataId": "pushbutton-6mm",
+      "x": 523.201703272001,
+      "y": 155.24070922933166,
+      "properties": {
+        "color": "red",
+        "pressed": false,
+        "label": "",
+        "xray": false
+      }
+    },
+    {
+      "id": "pushbutton_6mm_1798317280356_i9v4jp15j",
+      "metadataId": "pushbutton-6mm",
+      "x": 523.4231945983703,
+      "y": 193.05146560274304,
+      "properties": {
+        "color": "red",
+        "pressed": false,
+        "label": "",
+        "xray": false
+      }
+    },
+    {
+      "id": "pushbutton_6mm_1798317403319_dyc7w6bx6",
+      "metadataId": "pushbutton-6mm",
+      "x": 523.1565136514012,
+      "y": 232.32673879616905,
+      "properties": {
+        "color": "red",
+        "pressed": false,
+        "label": "",
+        "xray": false
+      }
+    },
+    {
+      "id": "pushbutton_6mm_1798317414782_gki7k8r44",
+      "metadataId": "pushbutton-6mm",
+      "x": 523.1565136514012,
+      "y": 272.8450374832406,
+      "properties": {
+        "color": "red",
+        "pressed": false,
+        "label": "",
+        "xray": false
+      }
+    },
+    {
+      "id": "pro_ground_1798317461583_103l60off",
+      "metadataId": "pro-ground",
+      "x": 649.1891241184044,
+      "y": 339.13272757757005,
+      "properties": {}
+    },
+    {
+      "id": "junction_d8cbe84b-3720-4dbd-a343-9dbc40061a19",
+      "metadataId": "junction",
+      "x": 658.204187325271,
+      "y": 58.1571845362663,
+      "properties": {
+        "color": "#000000"
+      }
+    },
+    {
+      "id": "junction_7a6c9a43-6755-4028-8601-755f2acf13a9",
+      "metadataId": "junction",
+      "x": 658.204187325271,
+      "y": 94.77010503663213,
+      "properties": {
+        "color": "#000000"
+      }
+    },
+    {
+      "id": "junction_4c7d5135-8600-479f-855e-8fbf969eb918",
+      "metadataId": "junction",
+      "x": 658.204187325271,
+      "y": 133.82388690368904,
+      "properties": {
+        "color": "#000000"
+      }
+    },
+    {
+      "id": "junction_ff4a6d5b-4fdf-48c8-8261-07da5ad1ca93",
+      "metadataId": "junction",
+      "x": 658.204187325271,
+      "y": 171.9013242240695,
+      "properties": {
+        "color": "#000000"
+      }
+    },
+    {
+      "id": "junction_ba3311b9-65e0-4fec-b5f5-242f61232ee3",
+      "metadataId": "junction",
+      "x": 658.204187325271,
+      "y": 209.97876154444998,
+      "properties": {
+        "color": "#000000"
+      }
+    },
+    {
+      "id": "junction_57d89331-17b2-4e33-8e64-434f371371d3",
+      "metadataId": "junction",
+      "x": 658.204187325271,
+      "y": 248.54437113816869,
+      "properties": {
+        "color": "#000000"
+      }
+    },
+    {
+      "id": "junction_e4ee54e9-88eb-42f3-9fd5-94899ad62610",
+      "metadataId": "junction",
+      "x": 658.204187325271,
+      "y": 290.0390143719166,
+      "properties": {
+        "color": "#000000"
+      }
+    },
+    {
+      "id": "resistor_220_1798317912890_72j94iixh",
+      "metadataId": "resistor-220",
+      "x": 47.648587259074816,
+      "y": 128.60970865327096,
+      "properties": {
+        "value": "220",
+        "power": "0.25",
+        "rotation": 90
+      }
+    },
+    {
+      "id": "resistor_220_1798318294331_l5t5r7n21",
+      "metadataId": "resistor-220",
+      "x": 253.95230056597154,
+      "y": 484.92697642535114,
+      "properties": {
+        "value": "220",
+        "power": "0.25",
+        "rotation": 0
+      }
+    },
+    {
+      "id": "led_1798318319224_pvsezjl6v",
+      "metadataId": "led",
+      "x": 176.05350950135454,
+      "y": 435.92857130140004,
+      "properties": {
+        "value": false,
+        "brightness": 1,
+        "color": "green",
+        "lightColor": null,
+        "label": "",
+        "flip": false
+      }
+    },
+    {
+      "id": "led_1798318498885_54uisxuiw",
+      "metadataId": "led",
+      "x": 174.33229051031813,
+      "y": 520.7977068534631,
+      "properties": {
+        "value": false,
+        "brightness": 1,
+        "color": "green",
+        "lightColor": null,
+        "label": "",
+        "flip": false
+      }
+    },
+    {
+      "id": "led_1798318506212_3qzt38jrk",
+      "metadataId": "led",
+      "x": 176.04039249128564,
+      "y": 595.3788794895142,
+      "properties": {
+        "value": false,
+        "brightness": 1,
+        "color": "green",
+        "lightColor": null,
+        "label": "",
+        "flip": false
+      }
+    },
+    {
+      "id": "led_1798318526403_zykaesbjk",
+      "metadataId": "led",
+      "x": 175.1765037432502,
+      "y": 683.6773360135812,
+      "properties": {
+        "value": false,
+        "brightness": 1,
+        "color": "green",
+        "lightColor": null,
+        "label": "",
+        "flip": false
+      }
+    },
+    {
+      "id": "led_1798318539898_247oa5a3l",
+      "metadataId": "led",
+      "x": 167.32341993355675,
+      "y": 1013.2195881796749,
+      "properties": {
+        "value": false,
+        "brightness": 1,
+        "color": "green",
+        "lightColor": null,
+        "label": "",
+        "flip": false
+      }
+    },
+    {
+      "id": "led_1798318557414_dqzx67086",
+      "metadataId": "led",
+      "x": 169.5403497701356,
+      "y": 926.7679781048053,
+      "properties": {
+        "value": false,
+        "brightness": 1,
+        "color": "green",
+        "lightColor": null,
+        "label": "",
+        "flip": false
+      }
+    },
+    {
+      "id": "led_1798318574921_wj87vvraa",
+      "metadataId": "led",
+      "x": 173.18152866965,
+      "y": 842.9645381990075,
+      "properties": {
+        "value": false,
+        "brightness": 1,
+        "color": "green",
+        "lightColor": null,
+        "label": "",
+        "flip": false
+      }
+    },
+    {
+      "id": "led_1798318582254_3wmmy5nig",
+      "metadataId": "led",
+      "x": 172.67199217029207,
+      "y": 765.0425625090734,
+      "properties": {
+        "value": false,
+        "brightness": 1,
+        "color": "green",
+        "lightColor": null,
+        "label": "",
+        "flip": false
+      }
+    },
+    {
+      "id": "resistor_220_1798318638169_efrdcigmd",
+      "metadataId": "resistor-220",
+      "x": 256.2085367725021,
+      "y": 556.6387842781121,
+      "properties": {
+        "value": "220",
+        "power": "0.25",
+        "rotation": 0
+      }
+    },
+    {
+      "id": "resistor_220_1798318653830_hgv6of89a",
+      "metadataId": "resistor-220",
+      "x": 254.94834708051786,
+      "y": 641.5177839595954,
+      "properties": {
+        "value": "220",
+        "power": "0.25",
+        "rotation": 0
+      }
+    },
+    {
+      "id": "resistor_220_1798318664348_2sdzhbbmd",
+      "metadataId": "resistor-220",
+      "x": 250.21480297831323,
+      "y": 722.228758348814,
+      "properties": {
+        "value": "220",
+        "power": "0.25",
+        "rotation": 0
+      }
+    },
+    {
+      "id": "resistor_220_1798318670809_98cq18nt7",
+      "metadataId": "resistor-220",
+      "x": 252.9111145790538,
+      "y": 803.1339401101452,
+      "properties": {
+        "value": "220",
+        "power": "0.25",
+        "rotation": 0
+      }
+    },
+    {
+      "id": "resistor_220_1798318683157_0ni2g4iub",
+      "metadataId": "resistor-220",
+      "x": 252.36800552225515,
+      "y": 878.0230549360463,
+      "properties": {
+        "value": "220",
+        "power": "0.25",
+        "rotation": 0
+      }
+    },
+    {
+      "id": "resistor_220_1798318695069_msk3f816f",
+      "metadataId": "resistor-220",
+      "x": 252.7653936508837,
+      "y": 962.23043511609,
+      "properties": {
+        "value": "220",
+        "power": "0.25",
+        "rotation": 0
+      }
+    },
+    {
+      "id": "resistor_220_1798318704397_w3ik0r4mw",
+      "metadataId": "resistor-220",
+      "x": 249.66419050169918,
+      "y": 1047.979829893664,
+      "properties": {
+        "value": "220",
+        "power": "0.25",
+        "rotation": 0
+      }
+    },
+    {
+      "id": "pro_ground_1798318721945_g7x5gq0o8",
+      "metadataId": "pro-ground",
+      "x": 110.2847417007197,
+      "y": 1128.6008832588764,
+      "properties": {}
+    },
+    {
+      "id": "junction_0d9efc2d-f980-46f5-808b-e933eee949d8",
+      "metadataId": "junction",
+      "x": 119.2847417007197,
+      "y": 1049.7463394669012,
+      "properties": {
+        "color": "#8B4513"
+      }
+    },
+    {
+      "id": "junction_ce9f2e1c-4436-4f9b-b70b-e3bd5014abbd",
+      "metadataId": "junction",
+      "x": 119.2847417007197,
+      "y": 965.8858472319185,
+      "properties": {
+        "color": "#8B4513"
+      }
+    },
+    {
+      "id": "junction_11bcf31e-5c76-4b6a-af46-0e7b712516ae",
+      "metadataId": "junction",
+      "x": 119.2847417007197,
+      "y": 881.3206449781545,
+      "properties": {
+        "color": "#8B4513"
+      }
+    },
+    {
+      "id": "junction_4c898296-5627-4387-9f6e-7c9eb5fcf172",
+      "metadataId": "junction",
+      "x": 119.2847417007197,
+      "y": 802.8395400109196,
+      "properties": {
+        "color": "#8B4513"
+      }
+    },
+    {
+      "id": "junction_39376ec1-e750-4b2d-8f5c-51ad06b99383",
+      "metadataId": "junction",
+      "x": 119.2847417007197,
+      "y": 721.1804882624548,
+      "properties": {
+        "color": "#8B4513"
+      }
+    },
+    {
+      "id": "junction_50da2c9d-8872-40fd-a764-c1b99c99ae8d",
+      "metadataId": "junction",
+      "x": 119.2847417007197,
+      "y": 637.7201339018916,
+      "properties": {
+        "color": "#8B4513"
+      }
+    },
+    {
+      "id": "junction_acf03f9e-1b9a-4ec9-a76f-649a927ce00c",
+      "metadataId": "junction",
+      "x": 119.2847417007197,
+      "y": 558.3447117279095,
+      "properties": {
+        "color": "#8B4513"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "waypoints": [
+        {
+          "x": 20.55829620361328,
+          "y": 285
+        },
+        {
+          "x": 20.55829620361328,
+          "y": 187.75
+        }
+      ],
+      "id": "wire-1798315096819",
+      "start": {
+        "componentId": "pro_mcp23017_1798315058514_6c1szupxv",
+        "pinName": "VCC",
+        "x": 320.01800302527835,
+        "y": 323.6489410070723
+      },
+      "end": {
+        "componentId": "lolin-s3-mini",
+        "pinName": "3V",
+        "x": 51.102864661307194,
+        "y": 186.59214411021787
+      },
+      "color": "#cc0000",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 202.35826387008103,
+          "y": 175.05
+        },
+        {
+          "x": 202.35826387008103,
+          "y": 294.6
+        }
+      ],
+      "id": "wire-1798315122747",
+      "start": {
+        "componentId": "lolin-s3-mini",
+        "pinName": "GND.1",
+        "x": 165.4028646613072,
+        "y": 173.89214411021788
+      },
+      "end": {
+        "componentId": "pro_mcp23017_1798315058514_6c1szupxv",
+        "pinName": "GND",
+        "x": 320.01800302527835,
+        "y": 333.24894100707235
+      },
+      "color": "#8B4513",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 234.35465483096806,
+          "y": 304.2
+        },
+        {
+          "x": 234.35465483096806,
+          "y": 124.25
+        }
+      ],
+      "id": "wire-1798315201991",
+      "start": {
+        "componentId": "pro_mcp23017_1798315058514_6c1szupxv",
+        "pinName": "SCL",
+        "x": 320.01800302527835,
+        "y": 342.8489410070723
+      },
+      "end": {
+        "componentId": "lolin-s3-mini",
+        "pinName": "SCL",
+        "x": 165.4028646613072,
+        "y": 123.09214411021787
+      },
+      "color": "#0000cc",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 218.06558306906192,
+          "y": 313.8
+        },
+        {
+          "x": 218.06558306906192,
+          "y": 136.95
+        }
+      ],
+      "id": "wire-1798315266040",
+      "start": {
+        "componentId": "pro_mcp23017_1798315058514_6c1szupxv",
+        "pinName": "SDA",
+        "x": 320.01800302527835,
+        "y": 352.44894100707234
+      },
+      "end": {
+        "componentId": "lolin-s3-mini",
+        "pinName": "SDA",
+        "x": 165.4028646613072,
+        "y": 135.79214411021786
+      },
+      "color": "#FFD700",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 362.01800302527835,
+          "y": 14.294527903865866
+        }
+      ],
+      "id": "wire-1798316958137",
+      "start": {
+        "componentId": "pro_mcp23017_1798315058514_6c1szupxv",
+        "pinName": "GPB0",
+        "x": 362.01800302527835,
+        "y": 319.6489410070723
+      },
+      "end": {
+        "componentId": "pushbutton_6mm_1798315364040_ctkght1jc",
+        "pinName": "1.l",
+        "x": 528.3954626001994,
+        "y": 14.294527903865866
+      },
+      "color": "#22c55e",
+      "autoRouted": true
+    },
+    {
+      "waypoints": [
+        {
+          "x": 669.204187325271,
+          "y": 33.09452790386587
+        }
+      ],
+      "id": "wire-21b46ec2-97fe-4d9f-9dbf-dc2ae0be36b9",
+      "start": {
+        "componentId": "pushbutton_6mm_1798315364040_ctkght1jc",
+        "pinName": "2.r",
+        "x": 556.3954626001994,
+        "y": 33.09452790386587
+      },
+      "end": {
+        "componentId": "junction_d8cbe84b-3720-4dbd-a343-9dbc40061a19",
+        "pinName": "J",
+        "x": 669.204187325271,
+        "y": 69.1571845362663
+      },
+      "color": "#8B4513",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 669.204187325271,
+          "y": 70.17052105533543
+        }
+      ],
+      "id": "wire-a0c1baf3-ba86-4bec-b958-06df374217c9",
+      "start": {
+        "componentId": "pushbutton_6mm_1798316967054_1rjov4fj9",
+        "pinName": "2.r",
+        "x": 556.5028129028226,
+        "y": 70.17052105533543
+      },
+      "end": {
+        "componentId": "junction_d8cbe84b-3720-4dbd-a343-9dbc40061a19",
+        "pinName": "J",
+        "x": 669.204187325271,
+        "y": 69.1571845362663
+      },
+      "color": "#8B4513",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [],
+      "id": "wire-eea54c35-d805-4f51-912f-b6a7fa6ac852",
+      "start": {
+        "componentId": "junction_d8cbe84b-3720-4dbd-a343-9dbc40061a19",
+        "pinName": "J",
+        "x": 669.204187325271,
+        "y": 69.1571845362663
+      },
+      "end": {
+        "componentId": "junction_7a6c9a43-6755-4028-8601-755f2acf13a9",
+        "pinName": "J",
+        "x": 669.204187325271,
+        "y": 105.77010503663213
+      },
+      "color": "#000000",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 669.204187325271,
+          "y": 107.76866571122889
+        }
+      ],
+      "id": "wire-a392a64d-5be3-470e-a965-9e2dfd2fb10f",
+      "start": {
+        "componentId": "pushbutton_6mm_1798316998573_w6zejxm7j",
+        "pinName": "2.r",
+        "x": 556.7936774146112,
+        "y": 107.76866571122889
+      },
+      "end": {
+        "componentId": "junction_7a6c9a43-6755-4028-8601-755f2acf13a9",
+        "pinName": "J",
+        "x": 669.204187325271,
+        "y": 105.77010503663213
+      },
+      "color": "#8B4513",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [],
+      "id": "wire-c78783ee-a6f2-4b59-a485-7182728c9550",
+      "start": {
+        "componentId": "junction_7a6c9a43-6755-4028-8601-755f2acf13a9",
+        "pinName": "J",
+        "x": 669.204187325271,
+        "y": 105.77010503663213
+      },
+      "end": {
+        "componentId": "junction_4c7d5135-8600-479f-855e-8fbf969eb918",
+        "pinName": "J",
+        "x": 669.204187325271,
+        "y": 144.82388690368904
+      },
+      "color": "#000000",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 669.204187325271,
+          "y": 144.91883151453803
+        }
+      ],
+      "id": "wire-809e3906-11c5-42bf-be16-7aa085d70ef8",
+      "start": {
+        "componentId": "pushbutton_6mm_1798316990766_ufy99cor8",
+        "pinName": "2.r",
+        "x": 556.7916861599082,
+        "y": 144.91883151453803
+      },
+      "end": {
+        "componentId": "junction_4c7d5135-8600-479f-855e-8fbf969eb918",
+        "pinName": "J",
+        "x": 669.204187325271,
+        "y": 144.82388690368904
+      },
+      "color": "#8B4513",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [],
+      "id": "wire-7dbe8124-30e9-4171-804d-b66f8364ccc2",
+      "start": {
+        "componentId": "junction_4c7d5135-8600-479f-855e-8fbf969eb918",
+        "pinName": "J",
+        "x": 669.204187325271,
+        "y": 144.82388690368904
+      },
+      "end": {
+        "componentId": "junction_ff4a6d5b-4fdf-48c8-8261-07da5ad1ca93",
+        "pinName": "J",
+        "x": 669.204187325271,
+        "y": 182.9013242240695
+      },
+      "color": "#000000",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 669.204187325271,
+          "y": 182.24070922933166
+        }
+      ],
+      "id": "wire-55c449a6-fedb-46c2-ba20-b460adacb9e8",
+      "start": {
+        "componentId": "pushbutton_6mm_1798317070049_f6g3w9og5",
+        "pinName": "2.r",
+        "x": 557.201703272001,
+        "y": 182.24070922933166
+      },
+      "end": {
+        "componentId": "junction_ff4a6d5b-4fdf-48c8-8261-07da5ad1ca93",
+        "pinName": "J",
+        "x": 669.204187325271,
+        "y": 182.9013242240695
+      },
+      "color": "#8B4513",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [],
+      "id": "wire-38fbc124-5641-4bf7-a71e-37af4b07cc35",
+      "start": {
+        "componentId": "junction_ff4a6d5b-4fdf-48c8-8261-07da5ad1ca93",
+        "pinName": "J",
+        "x": 669.204187325271,
+        "y": 182.9013242240695
+      },
+      "end": {
+        "componentId": "junction_ba3311b9-65e0-4fec-b5f5-242f61232ee3",
+        "pinName": "J",
+        "x": 669.204187325271,
+        "y": 220.97876154444998
+      },
+      "color": "#000000",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 669.204187325271,
+          "y": 220.05146560274304
+        }
+      ],
+      "id": "wire-98606a07-bb87-4983-aa4b-2d68cb02811b",
+      "start": {
+        "componentId": "pushbutton_6mm_1798317280356_i9v4jp15j",
+        "pinName": "2.r",
+        "x": 557.4231945983703,
+        "y": 220.05146560274304
+      },
+      "end": {
+        "componentId": "junction_ba3311b9-65e0-4fec-b5f5-242f61232ee3",
+        "pinName": "J",
+        "x": 669.204187325271,
+        "y": 220.97876154444998
+      },
+      "color": "#8B4513",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [],
+      "id": "wire-0ca08de6-b234-4c26-baf0-fbbdec81d4e7",
+      "start": {
+        "componentId": "junction_ba3311b9-65e0-4fec-b5f5-242f61232ee3",
+        "pinName": "J",
+        "x": 669.204187325271,
+        "y": 220.97876154444998
+      },
+      "end": {
+        "componentId": "junction_57d89331-17b2-4e33-8e64-434f371371d3",
+        "pinName": "J",
+        "x": 669.204187325271,
+        "y": 259.5443711381687
+      },
+      "color": "#000000",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 669.204187325271,
+          "y": 259.326738796169
+        }
+      ],
+      "id": "wire-caaf0fe1-b426-46d6-a667-ea421fd989be",
+      "start": {
+        "componentId": "pushbutton_6mm_1798317403319_dyc7w6bx6",
+        "pinName": "2.r",
+        "x": 557.1565136514012,
+        "y": 259.326738796169
+      },
+      "end": {
+        "componentId": "junction_57d89331-17b2-4e33-8e64-434f371371d3",
+        "pinName": "J",
+        "x": 669.204187325271,
+        "y": 259.5443711381687
+      },
+      "color": "#8B4513",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [],
+      "id": "wire-b16ee60d-8ba5-4a7a-90b9-43958c4006af",
+      "start": {
+        "componentId": "junction_57d89331-17b2-4e33-8e64-434f371371d3",
+        "pinName": "J",
+        "x": 669.204187325271,
+        "y": 259.5443711381687
+      },
+      "end": {
+        "componentId": "junction_e4ee54e9-88eb-42f3-9fd5-94899ad62610",
+        "pinName": "J",
+        "x": 669.204187325271,
+        "y": 301.0390143719166
+      },
+      "color": "#000000",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 669.204187325271,
+          "y": 344.6445553042318
+        },
+        {
+          "x": 669.1891241184044,
+          "y": 344.6445553042318
+        }
+      ],
+      "id": "wire-7134f346-7e6a-4267-a076-81c93f9f28c4",
+      "start": {
+        "componentId": "junction_e4ee54e9-88eb-42f3-9fd5-94899ad62610",
+        "pinName": "J",
+        "x": 669.204187325271,
+        "y": 301.0390143719166
+      },
+      "end": {
+        "componentId": "pro_ground_1798317461583_103l60off",
+        "pinName": "GND",
+        "x": 669.1891241184044,
+        "y": 345.13272757757005
+      },
+      "color": "#000000",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 669.204187325271,
+          "y": 299.8450374832406
+        }
+      ],
+      "id": "wire-859212d6-3d4e-42fd-9699-25c020cce155",
+      "start": {
+        "componentId": "pushbutton_6mm_1798317414782_gki7k8r44",
+        "pinName": "2.r",
+        "x": 557.1565136514012,
+        "y": 299.8450374832406
+      },
+      "end": {
+        "componentId": "junction_e4ee54e9-88eb-42f3-9fd5-94899ad62610",
+        "pinName": "J",
+        "x": 669.204187325271,
+        "y": 301.0390143719166
+      },
+      "color": "#8B4513",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 371.61800302527837,
+          "y": 51.37052105533544
+        }
+      ],
+      "id": "wire-1798317725530",
+      "start": {
+        "componentId": "pro_mcp23017_1798315058514_6c1szupxv",
+        "pinName": "GPB1",
+        "x": 371.61800302527837,
+        "y": 319.6489410070723
+      },
+      "end": {
+        "componentId": "pushbutton_6mm_1798316967054_1rjov4fj9",
+        "pinName": "1.l",
+        "x": 528.5028129028226,
+        "y": 51.37052105533544
+      },
+      "color": "#22c55e",
+      "autoRouted": true
+    },
+    {
+      "waypoints": [
+        {
+          "x": 381.21800302527834,
+          "y": 88.9686657112289
+        }
+      ],
+      "id": "wire-1798317731659",
+      "start": {
+        "componentId": "pro_mcp23017_1798315058514_6c1szupxv",
+        "pinName": "GPB2",
+        "x": 381.21800302527834,
+        "y": 319.6489410070723
+      },
+      "end": {
+        "componentId": "pushbutton_6mm_1798316998573_w6zejxm7j",
+        "pinName": "1.l",
+        "x": 528.7936774146112,
+        "y": 88.9686657112289
+      },
+      "color": "#22c55e",
+      "autoRouted": true
+    },
+    {
+      "waypoints": [
+        {
+          "x": 390.81800302527836,
+          "y": 126.11883151453803
+        }
+      ],
+      "id": "wire-1798317737536",
+      "start": {
+        "componentId": "pro_mcp23017_1798315058514_6c1szupxv",
+        "pinName": "GPB3",
+        "x": 390.81800302527836,
+        "y": 319.6489410070723
+      },
+      "end": {
+        "componentId": "pushbutton_6mm_1798316990766_ufy99cor8",
+        "pinName": "1.l",
+        "x": 528.7916861599082,
+        "y": 126.11883151453803
+      },
+      "color": "#22c55e",
+      "autoRouted": true
+    },
+    {
+      "waypoints": [
+        {
+          "x": 400.4180030252784,
+          "y": 163.44070922933165
+        }
+      ],
+      "id": "wire-1798317744423",
+      "start": {
+        "componentId": "pro_mcp23017_1798315058514_6c1szupxv",
+        "pinName": "GPB4",
+        "x": 400.4180030252784,
+        "y": 319.6489410070723
+      },
+      "end": {
+        "componentId": "pushbutton_6mm_1798317070049_f6g3w9og5",
+        "pinName": "1.l",
+        "x": 529.201703272001,
+        "y": 163.44070922933165
+      },
+      "color": "#22c55e",
+      "autoRouted": true
+    },
+    {
+      "waypoints": [
+        {
+          "x": 410.01800302527835,
+          "y": 201.25146560274302
+        }
+      ],
+      "id": "wire-1798317762811",
+      "start": {
+        "componentId": "pro_mcp23017_1798315058514_6c1szupxv",
+        "pinName": "GPB5",
+        "x": 410.01800302527835,
+        "y": 319.6489410070723
+      },
+      "end": {
+        "componentId": "pushbutton_6mm_1798317280356_i9v4jp15j",
+        "pinName": "1.l",
+        "x": 529.4231945983703,
+        "y": 201.25146560274302
+      },
+      "color": "#22c55e",
+      "autoRouted": true
+    },
+    {
+      "waypoints": [
+        {
+          "x": 419.6180030252783,
+          "y": 240.52673879616904
+        }
+      ],
+      "id": "wire-1798317766721",
+      "start": {
+        "componentId": "pro_mcp23017_1798315058514_6c1szupxv",
+        "pinName": "GPB6",
+        "x": 419.6180030252783,
+        "y": 319.6489410070723
+      },
+      "end": {
+        "componentId": "pushbutton_6mm_1798317403319_dyc7w6bx6",
+        "pinName": "1.l",
+        "x": 529.1565136514012,
+        "y": 240.52673879616904
+      },
+      "color": "#22c55e",
+      "autoRouted": true
+    },
+    {
+      "waypoints": [
+        {
+          "x": 429.21800302527834,
+          "y": 281.0450374832406
+        }
+      ],
+      "id": "wire-1798317769721",
+      "start": {
+        "componentId": "pro_mcp23017_1798315058514_6c1szupxv",
+        "pinName": "GPB7",
+        "x": 429.21800302527834,
+        "y": 319.6489410070723
+      },
+      "end": {
+        "componentId": "pushbutton_6mm_1798317414782_gki7k8r44",
+        "pinName": "1.l",
+        "x": 529.1565136514012,
+        "y": 281.0450374832406
+      },
+      "color": "#22c55e",
+      "autoRouted": true
+    },
+    {
+      "waypoints": [
+        {
+          "x": 362.01800302527835,
+          "y": 499.0159854567528
+        },
+        {
+          "x": 318.75230056597155,
+          "y": 499.0159854567528
+        }
+      ],
+      "id": "wire-1798318337495",
+      "start": {
+        "componentId": "pro_mcp23017_1798315058514_6c1szupxv",
+        "pinName": "GPA0",
+        "x": 362.01800302527835,
+        "y": 415.6489410070723
+      },
+      "end": {
+        "componentId": "resistor_220_1798318294331_l5t5r7n21",
+        "pinName": "2",
+        "x": 318.75230056597155,
+        "y": 496.5769764253511
+      },
+      "color": "#22c55e",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 259.95230056597154,
+          "y": 499.0159854567528
+        },
+        {
+          "x": 207.05350950135454,
+          "y": 499.0159854567528
+        }
+      ],
+      "id": "wire-1798318341818",
+      "start": {
+        "componentId": "resistor_220_1798318294331_l5t5r7n21",
+        "pinName": "1",
+        "x": 259.95230056597154,
+        "y": 496.5769764253511
+      },
+      "end": {
+        "componentId": "led_1798318319224_pvsezjl6v",
+        "pinName": "A",
+        "x": 207.05350950135454,
+        "y": 483.92857130140004
+      },
+      "color": "#22c55e",
+      "autoRouted": true
+    },
+    {
+      "waypoints": [],
+      "id": "wire-c25d9eff-e3dd-4ed9-b7ee-5bb6753ee0c9",
+      "start": {
+        "componentId": "junction_0d9efc2d-f980-46f5-808b-e933eee949d8",
+        "pinName": "J",
+        "x": 130.2847417007197,
+        "y": 1060.7463394669012
+      },
+      "end": {
+        "componentId": "pro_ground_1798318721945_g7x5gq0o8",
+        "pinName": "GND",
+        "x": 130.2847417007197,
+        "y": 1134.6008832588764
+      },
+      "color": "#8B4513",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 130.2847417007197,
+          "y": 1061.219588179675
+        }
+      ],
+      "id": "wire-35e7c395-a95a-405f-b409-711655596fdd",
+      "start": {
+        "componentId": "led_1798318539898_247oa5a3l",
+        "pinName": "C",
+        "x": 188.32341993355675,
+        "y": 1061.219588179675
+      },
+      "end": {
+        "componentId": "junction_0d9efc2d-f980-46f5-808b-e933eee949d8",
+        "pinName": "J",
+        "x": 130.2847417007197,
+        "y": 1060.7463394669012
+      },
+      "color": "#22c55e",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [],
+      "id": "wire-16785ab6-6f9e-4dbd-b547-327380940188",
+      "start": {
+        "componentId": "junction_ce9f2e1c-4436-4f9b-b70b-e3bd5014abbd",
+        "pinName": "J",
+        "x": 130.2847417007197,
+        "y": 976.8858472319185
+      },
+      "end": {
+        "componentId": "junction_0d9efc2d-f980-46f5-808b-e933eee949d8",
+        "pinName": "J",
+        "x": 130.2847417007197,
+        "y": 1060.7463394669012
+      },
+      "color": "#8B4513",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 130.2847417007197,
+          "y": 974.7679781048053
+        }
+      ],
+      "id": "wire-4e1dface-dbd1-4047-b6be-9c8dafa4328f",
+      "start": {
+        "componentId": "led_1798318557414_dqzx67086",
+        "pinName": "C",
+        "x": 190.5403497701356,
+        "y": 974.7679781048053
+      },
+      "end": {
+        "componentId": "junction_ce9f2e1c-4436-4f9b-b70b-e3bd5014abbd",
+        "pinName": "J",
+        "x": 130.2847417007197,
+        "y": 976.8858472319185
+      },
+      "color": "#22c55e",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [],
+      "id": "wire-c21c8d92-940c-4321-bc71-30762cff63ad",
+      "start": {
+        "componentId": "junction_11bcf31e-5c76-4b6a-af46-0e7b712516ae",
+        "pinName": "J",
+        "x": 130.2847417007197,
+        "y": 892.3206449781545
+      },
+      "end": {
+        "componentId": "junction_ce9f2e1c-4436-4f9b-b70b-e3bd5014abbd",
+        "pinName": "J",
+        "x": 130.2847417007197,
+        "y": 976.8858472319185
+      },
+      "color": "#8B4513",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 130.2847417007197,
+          "y": 890.9645381990075
+        }
+      ],
+      "id": "wire-e7b2c6e3-f7c0-4368-a5af-2f591e04256e",
+      "start": {
+        "componentId": "led_1798318574921_wj87vvraa",
+        "pinName": "C",
+        "x": 194.18152866965,
+        "y": 890.9645381990075
+      },
+      "end": {
+        "componentId": "junction_11bcf31e-5c76-4b6a-af46-0e7b712516ae",
+        "pinName": "J",
+        "x": 130.2847417007197,
+        "y": 892.3206449781545
+      },
+      "color": "#22c55e",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 255.66419050169918,
+          "y": 1061.219588179675
+        }
+      ],
+      "id": "wire-1798318837428",
+      "start": {
+        "componentId": "led_1798318539898_247oa5a3l",
+        "pinName": "A",
+        "x": 198.32341993355675,
+        "y": 1061.219588179675
+      },
+      "end": {
+        "componentId": "resistor_220_1798318704397_w3ik0r4mw",
+        "pinName": "1",
+        "x": 255.66419050169918,
+        "y": 1059.629829893664
+      },
+      "color": "#22c55e",
+      "autoRouted": true
+    },
+    {
+      "waypoints": [
+        {
+          "x": 200.5403497701356,
+          "y": 973.88043511609
+        }
+      ],
+      "id": "wire-1798318840723",
+      "start": {
+        "componentId": "resistor_220_1798318695069_msk3f816f",
+        "pinName": "1",
+        "x": 258.7653936508837,
+        "y": 973.88043511609
+      },
+      "end": {
+        "componentId": "led_1798318557414_dqzx67086",
+        "pinName": "A",
+        "x": 200.5403497701356,
+        "y": 974.7679781048053
+      },
+      "color": "#22c55e",
+      "autoRouted": true
+    },
+    {
+      "waypoints": [
+        {
+          "x": 204.18152866965,
+          "y": 889.6730549360462
+        }
+      ],
+      "id": "wire-1798318843692",
+      "start": {
+        "componentId": "resistor_220_1798318683157_0ni2g4iub",
+        "pinName": "1",
+        "x": 258.36800552225515,
+        "y": 889.6730549360462
+      },
+      "end": {
+        "componentId": "led_1798318574921_wj87vvraa",
+        "pinName": "A",
+        "x": 204.18152866965,
+        "y": 890.9645381990075
+      },
+      "color": "#22c55e",
+      "autoRouted": true
+    },
+    {
+      "waypoints": [
+        {
+          "x": 203.67199217029207,
+          "y": 814.7839401101452
+        }
+      ],
+      "id": "wire-1798318853305",
+      "start": {
+        "componentId": "resistor_220_1798318670809_98cq18nt7",
+        "pinName": "1",
+        "x": 258.9111145790538,
+        "y": 814.7839401101452
+      },
+      "end": {
+        "componentId": "led_1798318582254_3wmmy5nig",
+        "pinName": "A",
+        "x": 203.67199217029207,
+        "y": 813.0425625090734
+      },
+      "color": "#22c55e",
+      "autoRouted": true
+    },
+    {
+      "waypoints": [],
+      "id": "wire-c1908396-e003-4c7a-8301-a0e9c2636947",
+      "start": {
+        "componentId": "junction_4c898296-5627-4387-9f6e-7c9eb5fcf172",
+        "pinName": "J",
+        "x": 130.2847417007197,
+        "y": 813.8395400109196
+      },
+      "end": {
+        "componentId": "junction_11bcf31e-5c76-4b6a-af46-0e7b712516ae",
+        "pinName": "J",
+        "x": 130.2847417007197,
+        "y": 892.3206449781545
+      },
+      "color": "#8B4513",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 130.2847417007197,
+          "y": 813.0425625090734
+        }
+      ],
+      "id": "wire-0371cbff-7c18-4de1-8673-77d5f396628b",
+      "start": {
+        "componentId": "led_1798318582254_3wmmy5nig",
+        "pinName": "C",
+        "x": 193.67199217029207,
+        "y": 813.0425625090734
+      },
+      "end": {
+        "componentId": "junction_4c898296-5627-4387-9f6e-7c9eb5fcf172",
+        "pinName": "J",
+        "x": 130.2847417007197,
+        "y": 813.8395400109196
+      },
+      "color": "#22c55e",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 206.1765037432502,
+          "y": 733.878758348814
+        }
+      ],
+      "id": "wire-1798318860011",
+      "start": {
+        "componentId": "resistor_220_1798318664348_2sdzhbbmd",
+        "pinName": "1",
+        "x": 256.21480297831323,
+        "y": 733.878758348814
+      },
+      "end": {
+        "componentId": "led_1798318526403_zykaesbjk",
+        "pinName": "A",
+        "x": 206.1765037432502,
+        "y": 731.6773360135812
+      },
+      "color": "#22c55e",
+      "autoRouted": true
+    },
+    {
+      "waypoints": [],
+      "id": "wire-afe7dd77-f039-4ae8-8556-97b029ff736d",
+      "start": {
+        "componentId": "junction_39376ec1-e750-4b2d-8f5c-51ad06b99383",
+        "pinName": "J",
+        "x": 130.2847417007197,
+        "y": 732.1804882624548
+      },
+      "end": {
+        "componentId": "junction_4c898296-5627-4387-9f6e-7c9eb5fcf172",
+        "pinName": "J",
+        "x": 130.2847417007197,
+        "y": 813.8395400109196
+      },
+      "color": "#8B4513",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 130.2847417007197,
+          "y": 731.6773360135812
+        }
+      ],
+      "id": "wire-0661381c-43fb-481a-920d-4aaa119c1a4c",
+      "start": {
+        "componentId": "led_1798318526403_zykaesbjk",
+        "pinName": "C",
+        "x": 196.1765037432502,
+        "y": 731.6773360135812
+      },
+      "end": {
+        "componentId": "junction_39376ec1-e750-4b2d-8f5c-51ad06b99383",
+        "pinName": "J",
+        "x": 130.2847417007197,
+        "y": 732.1804882624548
+      },
+      "color": "#22c55e",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 207.04039249128564,
+          "y": 653.1677839595953
+        }
+      ],
+      "id": "wire-1798318865638",
+      "start": {
+        "componentId": "resistor_220_1798318653830_hgv6of89a",
+        "pinName": "1",
+        "x": 260.94834708051786,
+        "y": 653.1677839595953
+      },
+      "end": {
+        "componentId": "led_1798318506212_3qzt38jrk",
+        "pinName": "A",
+        "x": 207.04039249128564,
+        "y": 643.3788794895142
+      },
+      "color": "#22c55e",
+      "autoRouted": true
+    },
+    {
+      "waypoints": [],
+      "id": "wire-48f0a017-39cf-44a1-b23b-d5aa5146adb5",
+      "start": {
+        "componentId": "junction_50da2c9d-8872-40fd-a764-c1b99c99ae8d",
+        "pinName": "J",
+        "x": 130.2847417007197,
+        "y": 648.7201339018916
+      },
+      "end": {
+        "componentId": "junction_39376ec1-e750-4b2d-8f5c-51ad06b99383",
+        "pinName": "J",
+        "x": 130.2847417007197,
+        "y": 732.1804882624548
+      },
+      "color": "#8B4513",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 130.2847417007197,
+          "y": 643.3788794895142
+        }
+      ],
+      "id": "wire-85248aed-cb5e-428e-b8dc-a5a168e6209e",
+      "start": {
+        "componentId": "led_1798318506212_3qzt38jrk",
+        "pinName": "C",
+        "x": 197.04039249128564,
+        "y": 643.3788794895142
+      },
+      "end": {
+        "componentId": "junction_50da2c9d-8872-40fd-a764-c1b99c99ae8d",
+        "pinName": "J",
+        "x": 130.2847417007197,
+        "y": 648.7201339018916
+      },
+      "color": "#22c55e",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 205.33229051031813,
+          "y": 568.2887842781121
+        }
+      ],
+      "id": "wire-1798318875576",
+      "start": {
+        "componentId": "resistor_220_1798318638169_efrdcigmd",
+        "pinName": "1",
+        "x": 262.2085367725021,
+        "y": 568.2887842781121
+      },
+      "end": {
+        "componentId": "led_1798318498885_54uisxuiw",
+        "pinName": "A",
+        "x": 205.33229051031813,
+        "y": 568.7977068534631
+      },
+      "color": "#22c55e",
+      "autoRouted": true
+    },
+    {
+      "waypoints": [
+        {
+          "x": 130.2847417007197,
+          "y": 483.92857130140004
+        }
+      ],
+      "id": "wire-192299b0-0458-4168-bede-5718e83fb1c6",
+      "start": {
+        "componentId": "led_1798318319224_pvsezjl6v",
+        "pinName": "C",
+        "x": 197.05350950135454,
+        "y": 483.92857130140004
+      },
+      "end": {
+        "componentId": "junction_acf03f9e-1b9a-4ec9-a76f-649a927ce00c",
+        "pinName": "J",
+        "x": 130.2847417007197,
+        "y": 569.3447117279095
+      },
+      "color": "#8B4513",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [],
+      "id": "wire-b285b918-ee4e-4051-895c-81774c2ecaef",
+      "start": {
+        "componentId": "junction_acf03f9e-1b9a-4ec9-a76f-649a927ce00c",
+        "pinName": "J",
+        "x": 130.2847417007197,
+        "y": 569.3447117279095
+      },
+      "end": {
+        "componentId": "junction_50da2c9d-8872-40fd-a764-c1b99c99ae8d",
+        "pinName": "J",
+        "x": 130.2847417007197,
+        "y": 648.7201339018916
+      },
+      "color": "#8B4513",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 130.2847417007197,
+          "y": 568.7977068534631
+        }
+      ],
+      "id": "wire-6903ce62-4920-444c-8d03-388550a5a17c",
+      "start": {
+        "componentId": "led_1798318498885_54uisxuiw",
+        "pinName": "C",
+        "x": 195.33229051031813,
+        "y": 568.7977068534631
+      },
+      "end": {
+        "componentId": "junction_acf03f9e-1b9a-4ec9-a76f-649a927ce00c",
+        "pinName": "J",
+        "x": 130.2847417007197,
+        "y": 569.3447117279095
+      },
+      "color": "#22c55e",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 371.61800302527837,
+          "y": 568.2887842781121
+        }
+      ],
+      "id": "wire-1798318886754",
+      "start": {
+        "componentId": "pro_mcp23017_1798315058514_6c1szupxv",
+        "pinName": "GPA1",
+        "x": 371.61800302527837,
+        "y": 415.6489410070723
+      },
+      "end": {
+        "componentId": "resistor_220_1798318638169_efrdcigmd",
+        "pinName": "2",
+        "x": 321.0085367725021,
+        "y": 568.2887842781121
+      },
+      "color": "#22c55e",
+      "autoRouted": true
+    },
+    {
+      "waypoints": [
+        {
+          "x": 381.21800302527834,
+          "y": 653.1677839595953
+        }
+      ],
+      "id": "wire-1798318890817",
+      "start": {
+        "componentId": "pro_mcp23017_1798315058514_6c1szupxv",
+        "pinName": "GPA2",
+        "x": 381.21800302527834,
+        "y": 415.6489410070723
+      },
+      "end": {
+        "componentId": "resistor_220_1798318653830_hgv6of89a",
+        "pinName": "2",
+        "x": 319.7483470805179,
+        "y": 653.1677839595953
+      },
+      "color": "#22c55e",
+      "autoRouted": true
+    },
+    {
+      "waypoints": [
+        {
+          "x": 390.81800302527836,
+          "y": 733.878758348814
+        }
+      ],
+      "id": "wire-1798318894631",
+      "start": {
+        "componentId": "pro_mcp23017_1798315058514_6c1szupxv",
+        "pinName": "GPA3",
+        "x": 390.81800302527836,
+        "y": 415.6489410070723
+      },
+      "end": {
+        "componentId": "resistor_220_1798318664348_2sdzhbbmd",
+        "pinName": "2",
+        "x": 315.01480297831324,
+        "y": 733.878758348814
+      },
+      "color": "#22c55e",
+      "autoRouted": true
+    },
+    {
+      "waypoints": [
+        {
+          "x": 400.4180030252784,
+          "y": 814.7839401101452
+        }
+      ],
+      "id": "wire-1798318898264",
+      "start": {
+        "componentId": "pro_mcp23017_1798315058514_6c1szupxv",
+        "pinName": "GPA4",
+        "x": 400.4180030252784,
+        "y": 415.6489410070723
+      },
+      "end": {
+        "componentId": "resistor_220_1798318670809_98cq18nt7",
+        "pinName": "2",
+        "x": 317.7111145790538,
+        "y": 814.7839401101452
+      },
+      "color": "#22c55e",
+      "autoRouted": true
+    },
+    {
+      "waypoints": [
+        {
+          "x": 410.01800302527835,
+          "y": 889.6730549360462
+        }
+      ],
+      "id": "wire-1798318902096",
+      "start": {
+        "componentId": "pro_mcp23017_1798315058514_6c1szupxv",
+        "pinName": "GPA5",
+        "x": 410.01800302527835,
+        "y": 415.6489410070723
+      },
+      "end": {
+        "componentId": "resistor_220_1798318683157_0ni2g4iub",
+        "pinName": "2",
+        "x": 317.16800552225516,
+        "y": 889.6730549360462
+      },
+      "color": "#22c55e",
+      "autoRouted": true
+    },
+    {
+      "waypoints": [
+        {
+          "x": 419.6180030252783,
+          "y": 973.88043511609
+        }
+      ],
+      "id": "wire-1798318905526",
+      "start": {
+        "componentId": "pro_mcp23017_1798315058514_6c1szupxv",
+        "pinName": "GPA6",
+        "x": 419.6180030252783,
+        "y": 415.6489410070723
+      },
+      "end": {
+        "componentId": "resistor_220_1798318695069_msk3f816f",
+        "pinName": "2",
+        "x": 317.5653936508837,
+        "y": 973.88043511609
+      },
+      "color": "#22c55e",
+      "autoRouted": true
+    },
+    {
+      "waypoints": [
+        {
+          "x": 429.21800302527834,
+          "y": 1059.629829893664
+        }
+      ],
+      "id": "wire-1798318942787",
+      "start": {
+        "componentId": "resistor_220_1798318704397_w3ik0r4mw",
+        "pinName": "2",
+        "x": 314.4641905016992,
+        "y": 1059.629829893664
+      },
+      "end": {
+        "componentId": "pro_mcp23017_1798315058514_6c1szupxv",
+        "pinName": "GPA7",
+        "x": 429.21800302527834,
+        "y": 415.6489410070723
+      },
+      "color": "#22c55e",
+      "autoRouted": true
+    }
+  ],
+  "activeBoardId": "lolin-s3-mini"
+}

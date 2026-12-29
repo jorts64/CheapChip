@@ -1,0 +1,413 @@
+{
+  "format": "velxio-project",
+  "version": 1,
+  "exportedAt": "2026-12-29T09:02:00.336Z",
+  "name": "work",
+  "boards": [
+    {
+      "id": "lolin-s3-mini",
+      "boardKind": "lolin-s3-mini",
+      "x": 50,
+      "y": 50,
+      "activeFileGroupId": "group-lolin-s3-mini",
+      "languageMode": "micropython",
+      "serialBaudRate": 0
+    }
+  ],
+  "fileGroups": {
+    "group-lolin-s3-mini": [
+      {
+        "name": "main.py",
+        "content": "# Ver artículo publicado en el #4 de la revista Cheap Chip\n# https://www.jorts.net/cheapchip/004/\n\nfrom machine import Pin, I2S\nimport neopixel\nimport math\nimport struct\nimport time\nimport random\nimport micropython\n\n\n# 1. Configuración I2S para MAX98357 en LOLIN S2 Mini\nSAMPLE_RATE = 22050\naudio_out = I2S(\n    0,\n    sck=Pin(11),      # BCLK\n    ws=Pin(10),       # LRC\n    sd=Pin(13),       # DIN\n    mode=I2S.TX,\n    bits=16,\n    format=I2S.MONO,\n    rate=SAMPLE_RATE,\n    ibuf=4096\n)\n\n# ============================================================\n# CONFIGURACIÓN DE LA TIRA NEOPIXEL\n# ============================================================\n\nPIN_NEOPIXEL = 16       # GPIO conectado al DIN de la tira\nNUM_NEOPIXELS = 64    # Número total de LEDs de la tira\n\nneopixel_leds = neopixel.NeoPixel(\n    Pin(PIN_NEOPIXEL, Pin.OUT),\n    NUM_NEOPIXELS\n)\n\n# ============================================================\n# COLORES FIJOS PARA LAS 12 NOTAS CROMÁTICAS\n# Índices: 0=DO, 1=DO#, 2=RE ... 11=SI\n# ============================================================\n\nCOLORES_NOTAS = (\n    (255,   0,   0),   # 0  DO\n    (255,  40,   0),   # 1  DO#\n    (255, 100,   0),   # 2  RE\n    (255, 180,   0),   # 3  RE#\n    (255, 255,   0),   # 4  MI\n    (  0, 255,   0),   # 5  FA\n    (  0, 255, 100),   # 6  FA#\n    (  0, 255, 255),   # 7  SOL\n    (  0, 100, 255),   # 8  SOL#\n    (  0,   0, 255),   # 9  LA\n    (100,   0, 255),   # 10 LA#\n    (255,   0, 255)    # 11 SI\n)\n# Frecuencias base para octava 4 (C4 a B4)\nFREQS_BASE = [262, 277, 294, 311, 330, 349, 370, 392, 415, 440, 466, 494]\n\n# 3. Colección completa de 12 villancicos en formato PICAXE\nVILLANCICOS = [\n    (\n        \"White Christmas\",\n        4,\n        \"$6B,$80,$EB,$A9,$AB,$67,$A9,$AB,$80,$42,$EC,$80,$82,$84,$82,$80,$EB,$A9,$67,$EC,$A7,$A9,$AB,$AB,$AB,$82,$A9,$67,$EC,$A7,$A9,$AB,$AB,$AB,$82,$80,$69,$EC,$6B,$80,$EB,$A9,$AB,$67,$A9,$AB,$80,$42,$EC,$80,$82,$84,$82,$80,$EB,$A9,$67,$EC,$A7,$A9,$6B,$82,$80,$EB,$A9,$67\"\n    ),\n    (\n        \"Amazing Grace\",\n        4,\n        \"$A2,$67,$EB,$E7,$6B,$A9,$67,$A4,$62,$A2,$67,$EB,$E7,$6B,$A9,$22,$EB,$62,$EB,$E7,$6B,$A9,$67,$A4,$62,$A2,$67,$EB,$E7,$6B,$A9,$27\"\n    ),\n    (\n        \"O Christmas Tree (O Tannenbaum)\",\n        3,\n        \"$A2,$E7,$E7,$67,$A9,$EB,$EB,$6B,$EB,$A9,$EB,$80,$A6,$A9,$67,$A2,$E7,$E7,$67,$A9,$EB,$EB,$6B,$EB,$A9,$EB,$80,$A6,$A9,$67,$82,$E2,$EB,$44,$80,$E0,$A9,$42,$80,$EB,$A9,$67,$A2,$E7,$E7,$67,$A9,$EB,$EB,$6B,$EB,$A9,$EB,$80,$A6,$A9,$67\"\n    ),\n    (\n        \"Ande, ande, ande, la Marimorena\",\n        2,\n        \"$E7,$E9,$EB,$EB,$EB,$E9,$EB,$80,$A9,$EC,$E9,$EB,$80,$80,$80,$EB,$82,$80,$EB,$A9,$EC,$E7,$E9,$EB,$EB,$EB,$E9,$EB,$80,$A9,$EC,$E9,$EB,$80,$80,$EB,$A9,$A7,$EC,$82,$82,$82,$E4,$82,$80,$EB,$A9,$EC,$80,$80,$80,$E2,$80,$EB,$A9,$A7,$EC,$82,$82,$82,$E4,$82,$80,$EB,$A9,$EC,$80,$80,$E0,$EB,$A9,$67\"\n    ),\n    (\n        \"Rudolph the Red-Nosed Reindeer\",\n        2,\n        \"$E7,$A9,$E7,$A4,$80,$A9,$67,$E7,$E9,$E7,$E9,$E7,$80,$66,$E6,$A7,$E6,$A2,$AB,$A9,$67,$E7,$E9,$E7,$E9,$E7,$82,$69,$EC,$E7,$A9,$E7,$A4,$80,$A9,$67,$E7,$E9,$E7,$E9,$E7,$80,$66,$E6,$A7,$E6,$A2,$AB,$A9,$67,$E7,$E9,$E7,$E9,$E7,$84,$60\"\n    ),\n    (\n        \"All I Want for Christmas Is You\",\n        2,\n        \"$A7,$AB,$82,$86,$84,$82,$AB,$A9,$EC,$84,$82,$80,$82,$80,$AB,$A9,$A7,$EC,$A8,$80,$83,$82,$80,$A8,$A6,$A3,$EC,$82,$80,$AB,$A9,$A7,$A9,$A7,$64\"\n    ),\n    (\n        \"Caga Tió\",\n        2,\n        \"$A7,$A7,$A9,$A7,$64,$A7,$A7,$A9,$A7,$64,$EB,$EB,$80,$EB,$A9,$A7,$EC,$EB,$EB,$80,$EB,$A9,$A7,$EC,$82,$80,$EB,$A9,$67,$82,$80,$EB,$A9,$67\"\n    ),\n    (\n        \"A Betlem me'n vull anar\",\n        2,\n        \"$E2,$A7,$E7,$A9,$E9,$EB,$EB,$80,$A9,$EC,$80,$A9,$E7,$A9,$EB,$A9,$67,$E2,$A7,$E7,$A9,$E9,$EB,$EB,$80,$A9,$EC,$80,$A9,$E7,$A9,$EB,$A9,$67,$EC,$82,$80,$EB,$A9,$A7,$E9,$EB,$A9,$67,$EC,$82,$80,$EB,$A9,$A7,$E9,$EB,$A9,$67\"\n    ),\n    (\n        \"El noi de la mare\",\n        4,\n        \"$A2,$67,$E9,$EB,$69,$A7,$E9,$EB,$80,$6B,$A9,$A7,$69,$A2,$67,$E9,$EB,$69,$A7,$E9,$EB,$80,$6B,$A9,$A7,$67,$EC,$80,$82,$84,$62,$80,$EB,$80,$82,$60,$A9,$EB,$80,$6B,$A9,$A7,$69,$A2,$67,$E9,$EB,$69,$A7,$E9,$EB,$80,$6B,$A9,$A7,$67\"\n    ),\n    (\n        \"Jingle Bells\",\n        2,\n        \"$EB,$EB,$EB,$EC,$EB,$EB,$EB,$EC,$EB,$C2,$E7,$E9,$AB,$C0,$C0,$80,$EB,$EB,$AB,$EB,$E9,$E9,$EB,$A9,$C2\"\n    ),\n    (\n        \"Noche de Paz (Silent Night)\",\n        4,\n        \"$A7,$E9,$E7,$64,$A7,$E9,$E7,$64,$82,$E2,$6B,$80,$E0,$67,$A9,$E9,$AB,$E9,$E7,$A7,$E9,$E7,$64\"\n    ),\n    (\n        \"We Wish You a Merry Christmas\",\n        3,\n        \"$E2,$A7,$E7,$E9,$E7,$E6,$A4,$A4,$A4,$A9,$E9,$EB,$E9,$E7,$A6,$A2,$A2,$AB,$EB,$C0,$EB,$E9,$A7,$A4,$E2,$E2,$A4,$A9,$A6,$67\"\n    ),\n    (\n        \"O Come, All Ye Faithful (Adeste Fideles)\",\n        3,\n        \"$A7,$67,$A2,$A7,$69,$62,$AB,$A9,$AB,$80,$6B,$A9,$A7,$67,$A6,$A4,$A6,$A7,$A9,$AB,$66,$A4,$22,$42,$80,$AB,$40,$6B,$A9,$AB,$A7,$A9,$66,$A4,$A2,$A7,$A7,$A6,$A7,$A9,$67,$A2,$AB,$AB,$A9,$AB,$80,$6B,$A9,$AB,$80,$AB,$A9,$A7,$66,$A7,$80,$6B,$69,$27\"\n    ),\n    (\n        \"El cant dels ocells\",\n        4,\n        \"$A2,$69,$6A,$80,$6A,$A9,$6A,$A7,$A9,$65,$64,$22,$A2,$69,$6A,$80,$6A,$A9,$6A,$A7,$A9,$65,$64,$22,$A9,$42,$80,$AB,$80,$A9,$A7,$69,$A7,$65,$64,$A2,$69,$6A,$69,$A7,$65,$64,$22\"\n    ),\n    (\n        \"Fum, fum, fum\",\n        2,\n        \"$E9,$68,$E9,$A9,$E4,$A9,$EC,$E9,$68,$E9,$A9,$E4,$A9,$EC,$80,$EB,$A9,$A8,$A9,$A4,$64,$80,$EB,$A9,$A8,$A9,$A4,$64,$EC,$E9,$68,$E9,$A9,$E4,$A9\"\n    ),\n    (\n        \"El desembre congelat\",\n        3,\n        \"$A0,$A5,$E5,$E7,$A9,$E9,$EA,$80,$EA,$80,$A9,$65,$A9,$A7,$E7,$E9,$AA,$E9,$E7,$A5,$65,$80,$A9,$67,$A5,$80,$A9,$67,$A5,$80,$EA,$A9,$A7,$A5,$65\"\n    ),\n    (\n        \"Les dotze van tocant\",\n        3,\n        \"$A5,$A9,$AA,$80,$AA,$A9,$A7,$A9,$65,$A5,$A9,$AA,$80,$AA,$A9,$A7,$A9,$65,$80,$82,$80,$AA,$A9,$A7,$A9,$AA,$A7,$A5,$64,$A5,$A7,$A9,$A7,$A5,$A4,$62\"\n    ),\n    (\n        \"Los peces en el rio\",\n        2,\n        \"$E4,$A9,$E9,$E9,$E8,$E9,$AA,$80,$AB,$80,$A9,$64,$E4,$A9,$E9,$E9,$E8,$E9,$AA,$80,$AB,$80,$A9,$64,$EC,$E9,$A9,$E9,$A9,$80,$A9,$E8,$E6,$A4,$EC,$E4,$A8,$E8,$A8,$AB,$A9,$E8,$E6,$A4,$EC,$E9,$A9,$E9,$A9,$80,$A9,$E8,$E6,$A4,$EC,$E4,$A8,$E8,$A8,$AB,$A9,$E8,$E9,$69\"\n    ),\n    (\n        \"Campana sobre campana\",\n        3,\n        \"$A7,$A7,$A7,$E7,$E9,$EB,$89,$EB,$80,$82,$80,$EB,$E9,$67,$A7,$A7,$A7,$E7,$E9,$EB,$89,$EB,$80,$82,$80,$EB,$E9,$67,$EC,$EB,$82,$82,$80,$EB,$82,$82,$80,$82,$84,$82,$80,$6B,$EC,$80,$84,$84,$82,$80,$EB,$80,$EB,$A9,$67\"\n    ),\n    (\n        \"El tamborilero\",\n        3,\n        \"$A2,$67,$69,$EB,$EB,$EB,$EB,$EC,$EB,$80,$EB,$67,$EC,$A2,$67,$69,$EB,$EB,$EB,$EB,$EC,$EB,$80,$EB,$67,$EC,$69,$6B,$80,$82,$82,$82,$84,$82,$80,$6B,$69,$EC,$69,$6B,$80,$82,$82,$82,$84,$86,$84,$82,$80,$6B,$EC,$69,$80,$6B,$69,$67,$EC,$A9,$A7,$A9,$A7,$66,$EC,$A9,$A7,$A9,$A7,$66,$67\"\n    ),\n    (\n        \"Arre borriquito\",\n        2,\n        \"$A7,$A7,$EB,$A7,$E4,$A2,$A7,$A7,$EB,$A7,$E4,$A2,$EC,$A9,$A9,$80,$A9,$E6,$A4,$A9,$A9,$80,$A9,$E6,$A4,$EC,$82,$80,$EB,$A9,$A7,$E9,$A7,$E6,$A4,$A2,$82,$80,$EB,$A9,$A7,$E9,$A7,$E6,$A4,$67\"\n    )\n]\n\n# ============================================================\n# FUNCIONES DE ILUMINACIÓN\n# ============================================================\n\ndef apagar_leds():\n    \"\"\"\n    Apaga los LEDs GPIO y todos los NeoPixel.\n    \"\"\"\n\n    # Apagar toda la tira NeoPixel\n    neopixel_leds.fill((0, 0, 0))\n    neopixel_leds.write()\n\n\ndef encender_led_aleatorio(nota_idx):\n    \"\"\"\n    Enciende aleatoriamente un tercio de los NeoPixel\n    con el color fijo de la nota musical.\n    \"\"\"\n\n    # Apagar todos los LEDs\n    apagar_leds()\n\n    # Índice de nota válido: 0 a 11\n    nota_idx = nota_idx % 12\n\n    # Color de la nota\n    color = COLORES_NOTAS[nota_idx]\n\n    # Número de LEDs que se encenderán\n    cantidad_leds = max(1, NUM_NEOPIXELS // 3)\n\n    # Selección aleatoria de posiciones sin repetir\n    seleccionados = []\n\n    while len(seleccionados) < cantidad_leds:\n\n        indice = random.getrandbits(16) % NUM_NEOPIXELS\n\n        if indice not in seleccionados:\n            seleccionados.append(indice)\n\n    # Encender los NeoPixel seleccionados\n    for indice in seleccionados:\n        neopixel_leds[indice] = color\n\n    # Actualizar la tira\n    neopixel_leds.write()\n    \n\n# 5. Generador de audio I2S sin cortes (búfer único por nota)TABLA_SENO = bytearray(256 * 2)\nVOLUMEN = 26000  # Rango seguro: entre 15000 y 30000 (máximo absoluto: 32767)\n\nTABLA_SENO = bytearray(256 * 2)\nfor i in range(256):\n    val = int(VOLUMEN * math.sin(2.0 * math.pi * i / 256))\n    TABLA_SENO[i * 2] = val & 0xFF\n    TABLA_SENO[i * 2 + 1] = (val >> 8) & 0xFF\n\n# Único búfer reutilizable (soporta notas de hasta 2.5 segundos sin crear memoria nueva)\nMAX_MUESTRAS = int(SAMPLE_RATE * 2.5)\nBUF_GLOBAL = bytearray(MAX_MUESTRAS * 2)\nMV_GLOBAL = memoryview(BUF_GLOBAL)\n\nSILENCIO_20MS = bytearray(int(SAMPLE_RATE * 0.02) * 2)\n\n@micropython.viper\ndef _llenar_buffer(buf_ptr: ptr8, tabla_ptr: ptr8, num_muestras: int, paso_fp: int):\n    fase: int = 0\n    fade: int = 440  # ~20 ms de rampa suave\n    for i in range(num_muestras):\n        idx: int = ((fase >> 16) & 255) << 1\n        # Reconstrucción explícita con signo de 16 bits\n        lo: int = tabla_ptr[idx]\n        hi: int = tabla_ptr[idx + 1]\n        muestra: int = lo | (hi << 8)\n        if muestra >= 32768:\n            muestra -= 65536\n\n        if i < fade:\n            muestra = (muestra * i) // fade\n        elif i >= num_muestras - fade:\n            muestra = (muestra * (num_muestras - 1 - i)) // fade\n\n        out_idx: int = i << 1\n        buf_ptr[out_idx] = muestra & 0xFF\n        buf_ptr[out_idx + 1] = (muestra >> 8) & 0xFF\n        fase += paso_fp\n\ndef enviar_silencio(duracion_seg):\n    bloques = int(duracion_seg / 0.02)\n    for _ in range(bloques):\n        audio_out.write(SILENCIO_20MS)\n\ndef tocar_nota_i2s(freq, duracion_seg):\n    if freq <= 0:\n        enviar_silencio(duracion_seg)\n        return\n\n    num_muestras = int(SAMPLE_RATE * duracion_seg)\n    if num_muestras > MAX_MUESTRAS:\n        num_muestras = MAX_MUESTRAS\n    if num_muestras % 2 != 0:\n        num_muestras += 1\n\n    paso_fp = int((freq * 256.0 / SAMPLE_RATE) * 65536)\n    _llenar_buffer(BUF_GLOBAL, TABLA_SENO, num_muestras, paso_fp)\n    \n    # Enviamos solo la porción usada usando memoryview (cero asignación de RAM)\n    audio_out.write(MV_GLOBAL[:num_muestras * 2])\n    audio_out.write(SILENCIO_20MS)\n    \ndef tocar_picaxe_i2s(speed, cadena_hex):\n    items = cadena_hex.replace('$', '').replace(' ', '').split(',')\n    tiempo_corchea = speed * 0.085\n    multiplicador_duracion = {0: 8, 1: 4, 2: 2, 3: 1}\n    multiplicador_octava = {2: 1, 0: 2, 1: 4}\n\n    for item in items:\n        if not item:\n            continue\n        val = int(item, 16)\n        \n        dur_bits = (val >> 6) & 0x03\n        oct_bits = (val >> 4) & 0x03\n        nota_idx = val & 0x0F\n        duracion = tiempo_corchea * multiplicador_duracion[dur_bits]\n        \n        if nota_idx >= 12:\n            apagar_leds()\n            enviar_silencio(duracion)\n        else:\n            freq = FREQS_BASE[nota_idx] * multiplicador_octava.get(oct_bits, 1)\n            encender_led_aleatorio(nota_idx)\n            tocar_nota_i2s(freq, duracion)\n            apagar_leds()\n\n# 6. Bucle principal aleatorio\nultimo_indice = -1\nprint(\"Iniciando caja de música navideña I2S...\")\n\ntry:\n    while True:\n        indice = random.randint(0, len(VILLANCICOS) - 1)\n        if len(VILLANCICOS) > 1:\n            while indice == ultimo_indice:\n                indice = random.randint(0, len(VILLANCICOS) - 1)\n        ultimo_indice = indice\n\n        nombre, velocidad, notas = VILLANCICOS[indice]\n        print(f\"Reproduciendo: {nombre}\")\n        \n        tocar_picaxe_i2s(velocidad, notas)\n        apagar_leds()\n        time.sleep(1)\n\nexcept KeyboardInterrupt:\n    audio_out.deinit()\n    apagar_leds()\n    print(\"Reproducción detenida.\")\n\n            "
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "pro_max98357a_1798321400751_bic3atqcz",
+      "metadataId": "pro-max98357a",
+      "x": -197.34109152028222,
+      "y": 47.59839878150379,
+      "properties": {
+        "volume": 80
+      }
+    },
+    {
+      "id": "pro_speaker_1798321434590_tz893klv5",
+      "metadataId": "pro-speaker",
+      "x": -190.41578890147892,
+      "y": -60.796034160286624,
+      "properties": {
+        "impedance": "8"
+      }
+    },
+    {
+      "id": "junction_964c9100-bdbc-425f-95b1-e90e07a0e6fa",
+      "metadataId": "junction",
+      "x": -149.54109152028224,
+      "y": 262.8488968676611,
+      "properties": {
+        "color": "#8B4513"
+      }
+    },
+    {
+      "id": "grove_ws2813_strip_30_1798321677218_uxaonq2lh",
+      "metadataId": "grove-ws2813-strip-30",
+      "x": 164.11104986620472,
+      "y": 28.452707412156855,
+      "properties": {
+        "rotation": 270
+      }
+    },
+    {
+      "id": "junction_2c5f8cdb-d3ba-4468-876a-1f41d1da6a97",
+      "metadataId": "junction",
+      "x": 231.37374469640395,
+      "y": 197.41139085700777,
+      "properties": {
+        "color": "#8B4513"
+      }
+    },
+    {
+      "id": "junction_2d3fc47b-3ada-4d8a-bd54-f18e8185f5ac",
+      "metadataId": "junction",
+      "x": 207.21897460891802,
+      "y": 214.6179341474438,
+      "properties": {
+        "color": "#cc0000"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "waypoints": [
+        {
+          "x": -142.58509152028222,
+          "y": 13.203965839713376
+        }
+      ],
+      "id": "wire-1798321442829",
+      "start": {
+        "componentId": "pro_max98357a_1798321400751_bic3atqcz",
+        "pinName": "SPK-",
+        "x": -142.58509152028222,
+        "y": 63.42539878150379
+      },
+      "end": {
+        "componentId": "pro_speaker_1798321434590_tz893klv5",
+        "pinName": "-",
+        "x": -142.41578890147892,
+        "y": 13.203965839713376
+      },
+      "color": "#000000",
+      "autoRouted": true
+    },
+    {
+      "waypoints": [
+        {
+          "x": -163.37309152028223,
+          "y": 13.203965839713376
+        }
+      ],
+      "id": "wire-1798321447075",
+      "start": {
+        "componentId": "pro_max98357a_1798321400751_bic3atqcz",
+        "pinName": "SPK+",
+        "x": -163.37309152028223,
+        "y": 63.42539878150379
+      },
+      "end": {
+        "componentId": "pro_speaker_1798321434590_tz893klv5",
+        "pinName": "+",
+        "x": -162.41578890147892,
+        "y": 13.203965839713376
+      },
+      "color": "#cc0000",
+      "autoRouted": true
+    },
+    {
+      "waypoints": [
+        {
+          "x": -186.5410915202822,
+          "y": 164.05
+        }
+      ],
+      "id": "wire-1798321510079",
+      "start": {
+        "componentId": "lolin-s3-mini",
+        "pinName": "10",
+        "x": 56.05,
+        "y": 164.05
+      },
+      "end": {
+        "componentId": "pro_max98357a_1798321400751_bic3atqcz",
+        "pinName": "LRC",
+        "x": -186.5410915202822,
+        "y": 119.92839878150379
+      },
+      "color": "#22c55e",
+      "autoRouted": true
+    },
+    {
+      "waypoints": [
+        {
+          "x": -176.9410915202822,
+          "y": 151.35
+        }
+      ],
+      "id": "wire-1798321516656",
+      "start": {
+        "componentId": "lolin-s3-mini",
+        "pinName": "11",
+        "x": 56.05,
+        "y": 151.35
+      },
+      "end": {
+        "componentId": "pro_max98357a_1798321400751_bic3atqcz",
+        "pinName": "BCLK",
+        "x": -176.9410915202822,
+        "y": 119.92839878150379
+      },
+      "color": "#22c55e",
+      "autoRouted": true
+    },
+    {
+      "waypoints": [
+        {
+          "x": -167.34109152028222,
+          "y": 138.65
+        }
+      ],
+      "id": "wire-1798321528169",
+      "start": {
+        "componentId": "lolin-s3-mini",
+        "pinName": "13",
+        "x": 56.05,
+        "y": 138.65
+      },
+      "end": {
+        "componentId": "pro_max98357a_1798321400751_bic3atqcz",
+        "pinName": "DIN",
+        "x": -167.34109152028222,
+        "y": 119.92839878150379
+      },
+      "color": "#22c55e",
+      "autoRouted": true
+    },
+    {
+      "waypoints": [],
+      "id": "wire-7c749e0e-46f6-4480-8ec5-c5d590788e2e",
+      "start": {
+        "componentId": "junction_964c9100-bdbc-425f-95b1-e90e07a0e6fa",
+        "pinName": "J",
+        "x": -138.54109152028224,
+        "y": 273.8488968676611
+      },
+      "end": {
+        "componentId": "pro_max98357a_1798321400751_bic3atqcz",
+        "pinName": "GND",
+        "x": -138.54109152028224,
+        "y": 119.92839878150379
+      },
+      "color": "#8B4513",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -157.74109152028223,
+          "y": 273.8488968676611
+        }
+      ],
+      "id": "wire-89638f02-6911-45b8-8b73-e90aa14e222e",
+      "start": {
+        "componentId": "pro_max98357a_1798321400751_bic3atqcz",
+        "pinName": "GAIN",
+        "x": -157.74109152028223,
+        "y": 119.92839878150379
+      },
+      "end": {
+        "componentId": "junction_964c9100-bdbc-425f-95b1-e90e07a0e6fa",
+        "pinName": "J",
+        "x": -138.54109152028224,
+        "y": 273.8488968676611
+      },
+      "color": "#8B4513",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 242.37374469640395,
+          "y": 164.05
+        }
+      ],
+      "id": "wire-ec3eb914-8915-49c3-a007-edd3abe44021",
+      "start": {
+        "componentId": "lolin-s3-mini",
+        "pinName": "GND.1",
+        "x": 170.35,
+        "y": 164.05
+      },
+      "end": {
+        "componentId": "junction_2c5f8cdb-d3ba-4468-876a-1f41d1da6a97",
+        "pinName": "J",
+        "x": 242.37374469640395,
+        "y": 208.41139085700777
+      },
+      "color": "#8B4513",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 242.37374469640395,
+          "y": 275.5341133853927
+        },
+        {
+          "x": -138.54109152028224,
+          "y": 275.5341133853927
+        }
+      ],
+      "id": "wire-a294b4e5-f00b-4e81-88c2-dece54e5c0bf",
+      "start": {
+        "componentId": "junction_2c5f8cdb-d3ba-4468-876a-1f41d1da6a97",
+        "pinName": "J",
+        "x": 242.37374469640395,
+        "y": 208.41139085700777
+      },
+      "end": {
+        "componentId": "junction_964c9100-bdbc-425f-95b1-e90e07a0e6fa",
+        "pinName": "J",
+        "x": -138.54109152028224,
+        "y": 273.8488968676611
+      },
+      "color": "#8B4513",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 242.37374469640395,
+          "y": 208.95270741215685
+        }
+      ],
+      "id": "wire-f9e10c7d-e8af-4165-8e04-2b14e1a54b06",
+      "start": {
+        "componentId": "grove_ws2813_strip_30_1798321677218_uxaonq2lh",
+        "pinName": "GND",
+        "x": 348.1110498662047,
+        "y": 208.95270741215685
+      },
+      "end": {
+        "componentId": "junction_2c5f8cdb-d3ba-4468-876a-1f41d1da6a97",
+        "pinName": "J",
+        "x": 242.37374469640395,
+        "y": 208.41139085700777
+      },
+      "color": "#000000",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 218.21897460891802,
+          "y": 176.75
+        }
+      ],
+      "id": "wire-0b38811e-da64-491c-b949-b66b335887ea",
+      "start": {
+        "componentId": "lolin-s3-mini",
+        "pinName": "VBUS",
+        "x": 170.35,
+        "y": 176.75
+      },
+      "end": {
+        "componentId": "junction_2d3fc47b-3ada-4d8a-bd54-f18e8185f5ac",
+        "pinName": "J",
+        "x": 218.21897460891802,
+        "y": 225.6179341474438
+      },
+      "color": "#cc0000",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 218.21897460891802,
+          "y": 252.50282097639447
+        },
+        {
+          "x": -128.9410915202822,
+          "y": 252.50282097639447
+        }
+      ],
+      "id": "wire-1e6b7076-b4c1-4f1e-80c1-52e13be071ad",
+      "start": {
+        "componentId": "junction_2d3fc47b-3ada-4d8a-bd54-f18e8185f5ac",
+        "pinName": "J",
+        "x": 218.21897460891802,
+        "y": 225.6179341474438
+      },
+      "end": {
+        "componentId": "pro_max98357a_1798321400751_bic3atqcz",
+        "pinName": "VIN",
+        "x": -128.9410915202822,
+        "y": 119.92839878150379
+      },
+      "color": "#cc0000",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 218.21897460891802,
+          "y": 219.95270741215685
+        }
+      ],
+      "id": "wire-666a43a4-789f-44e1-9730-4a1d2a2de569",
+      "start": {
+        "componentId": "grove_ws2813_strip_30_1798321677218_uxaonq2lh",
+        "pinName": "VCC",
+        "x": 348.1110498662048,
+        "y": 219.95270741215685
+      },
+      "end": {
+        "componentId": "junction_2d3fc47b-3ada-4d8a-bd54-f18e8185f5ac",
+        "pinName": "J",
+        "x": 218.21897460891802,
+        "y": 225.6179341474438
+      },
+      "color": "#cc0000",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 262.0749019488565,
+          "y": 241.95270741215685
+        },
+        {
+          "x": 262.0749019488565,
+          "y": 151.35
+        }
+      ],
+      "id": "wire-1798321729019",
+      "start": {
+        "componentId": "grove_ws2813_strip_30_1798321677218_uxaonq2lh",
+        "pinName": "SIG",
+        "x": 348.1110498662048,
+        "y": 241.95270741215685
+      },
+      "end": {
+        "componentId": "lolin-s3-mini",
+        "pinName": "16",
+        "x": 170.35,
+        "y": 151.35
+      },
+      "color": "#22c55e",
+      "autoRouted": false
+    }
+  ],
+  "activeBoardId": "lolin-s3-mini"
+}

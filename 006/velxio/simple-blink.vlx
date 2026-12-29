@@ -1,0 +1,28 @@
+{
+  "format": "velxio-project",
+  "version": 1,
+  "exportedAt": "2026-12-29T09:03:43.193Z",
+  "name": "simple-blink",
+  "boards": [
+    {
+      "id": "lolin-s3-mini",
+      "boardKind": "lolin-s3-mini",
+      "x": 50,
+      "y": 50,
+      "activeFileGroupId": "group-lolin-s3-mini",
+      "languageMode": "micropython",
+      "serialBaudRate": 0
+    }
+  ],
+  "fileGroups": {
+    "group-lolin-s3-mini": [
+      {
+        "name": "main.py",
+        "content": "# LOLIN S3 Mini: the RGB LED and the button on the board, in MicroPython\n# RGB LED (WS2812): GPIO47. Button \"0\": GPIO0, LOW while held.\n# Nothing to wire: hold the button to turn the rainbow white.\nfrom machine import Pin\nfrom neopixel import NeoPixel\nimport time\n\nled = NeoPixel(Pin(47), 1)\nled.ORDER = (0, 1, 2, 3)  # this board's LED takes red first, not green\nbutton = Pin(0, Pin.IN, Pin.PULL_UP)\n\nwhile True:\n    led[0] = (70, 0, 0)\n    led.write()\n    time.sleep_ms(300)\n    led[0] = (0, 0, 0)\n    led.write()\n    time.sleep_ms(300)\n    \n"
+      }
+    ]
+  },
+  "components": [],
+  "wires": [],
+  "activeBoardId": "lolin-s3-mini"
+}

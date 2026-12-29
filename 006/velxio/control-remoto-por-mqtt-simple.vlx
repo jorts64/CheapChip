@@ -1,0 +1,147 @@
+{
+  "format": "velxio-project",
+  "version": 1,
+  "exportedAt": "2026-12-29T09:01:34.221Z",
+  "name": "work-2",
+  "boards": [
+    {
+      "id": "lolin-s3-mini",
+      "boardKind": "lolin-s3-mini",
+      "x": 50,
+      "y": 50,
+      "activeFileGroupId": "group-lolin-s3-mini",
+      "languageMode": "micropython",
+      "serialBaudRate": 0
+    }
+  ],
+  "fileGroups": {
+    "group-lolin-s3-mini": [
+      {
+        "name": "main.py",
+        "content": "# Ver artículo publicado en el #6 de la revista Cheap Chip\n# https://www.jorts.net/cheapchip/006/\n\nimport network\nimport time\nfrom machine import Pin\nfrom umqtt.robust import MQTTClient\n\n# -----------------------------\n# CONFIGURACION WIFI\n# -----------------------------\n\nSSID = \"TU_WIFI\"\nPASSWORD = \"TU_PASSWORD\"\n\n# -----------------------------\n# CONFIGURACION MQTT\n# -----------------------------\n\nBROKER = \"test.mosquitto.org\"\nPORT = 1883\n\nCLIENT_ID = \"lolin_s3_mini_01\"\n\nTOPIC_BUTTON = b\"casa/lolin/led\"\nTOPIC_LED = b\"casa/lolin/button\"\n\n# -----------------------------\n# HARDWARE\n# -----------------------------\n\n# Pulsador integrado: GPIO0\n# Normalmente activo a nivel bajo\nbutton = Pin(0, Pin.IN, Pin.PULL_UP)\n\n# LED externo: GPIO15\nled = Pin(15, Pin.OUT)\nled.value(0)\n\n# -----------------------------\n# CONEXION WIFI\n# -----------------------------\n\nwifi = network.WLAN(network.STA_IF)\nwifi.active(True)\n\nprint(\"Conectando al WiFi...\")\n\nwifi.connect(SSID, PASSWORD)\n\nwhile not wifi.isconnected():\n    time.sleep(0.5)\n\nprint(\"WiFi conectado:\", wifi.ifconfig())\n\n# -----------------------------\n# CALLBACK MQTT\n# -----------------------------\n\ndef mqtt_callback(topic, msg):\n\n    print(\"Mensaje recibido:\", topic, msg)\n\n    if topic == TOPIC_LED:\n\n        if msg == b\"1\":\n            led.value(1)\n            print(\"LED ENCENDIDO\")\n\n        elif msg == b\"0\":\n            led.value(0)\n            print(\"LED APAGADO\")\n\n# -----------------------------\n# CONEXION MQTT\n# -----------------------------\n\nclient = MQTTClient(\n    CLIENT_ID,\n    BROKER,\n    port=PORT,\n    keepalive=60\n)\n\nclient.set_callback(mqtt_callback)\n\nprint(\"Conectando al broker MQTT...\")\n\nclient.connect()\n\nclient.subscribe(TOPIC_LED)\n\nprint(\"MQTT conectado\")\nprint(\"Suscrito a:\", TOPIC_LED)\n\n# -----------------------------\n# BUCLE PRINCIPAL\n# -----------------------------\n\nultimo_envio = time.ticks_ms()\n\nwhile True:\n\n    try:\n\n        # Comprobar mensajes MQTT\n        client.check_msg()\n\n        # Publicar estado del pulsador cada 5 segundos\n        ahora = time.ticks_ms()\n\n        if time.ticks_diff(ahora, ultimo_envio) >= 5000:\n\n            if button.value() == 0:\n                estado = b\"ON\"\n            else:\n                estado = b\"OFF\"\n\n            client.publish(TOPIC_BUTTON, estado)\n\n            print(\"Pulsador:\", estado)\n\n            ultimo_envio = ahora\n\n        time.sleep_ms(50)\n\n    except OSError as e:\n\n        print(\"Error MQTT:\", e)\n\n        time.sleep(2)\n\n        try:\n            client.connect()\n            client.subscribe(TOPIC_LED)\n            print(\"MQTT reconectado\")\n\n        except OSError:\n            print(\"No se pudo reconectar\")\n"
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "led_1798359335455_ox1xcam41",
+      "metadataId": "led",
+      "x": 293.6038579013758,
+      "y": 9.382673821558747,
+      "properties": {
+        "value": false,
+        "brightness": 1,
+        "color": "red",
+        "lightColor": null,
+        "label": "",
+        "flip": false
+      }
+    },
+    {
+      "id": "resistor_220_1798359360056_by6fxauuy",
+      "metadataId": "resistor-220",
+      "x": 250.7307439822227,
+      "y": 131.49432697258715,
+      "properties": {
+        "value": "220",
+        "power": "0.25",
+        "rotation": 90
+      }
+    },
+    {
+      "id": "pro_ground_1798359377581_3gr3dokzn",
+      "metadataId": "pro-ground",
+      "x": 295.71786992752806,
+      "y": 210.41113997291646,
+      "properties": {}
+    }
+  ],
+  "wires": [
+    {
+      "waypoints": [
+        {
+          "x": 315.63051906021667,
+          "y": 262.81417103020374
+        },
+        {
+          "x": 315.63051906021667,
+          "y": 168.79432697258716
+        }
+      ],
+      "id": "wire-1798359461984",
+      "start": {
+        "componentId": "pro_ground_1798359377581_3gr3dokzn",
+        "pinName": "GND",
+        "x": 315.71786992752806,
+        "y": 216.41113997291646
+      },
+      "end": {
+        "componentId": "resistor_220_1798359360056_by6fxauuy",
+        "pinName": "2",
+        "x": 314.58074398222266,
+        "y": 168.79432697258716
+      },
+      "color": "#8B4513",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 315.5916754914669,
+          "y": 109.99432697258715
+        },
+        {
+          "x": 315.5916754914669,
+          "y": 61.84556987903979
+        }
+      ],
+      "id": "wire-1798359477488",
+      "start": {
+        "componentId": "resistor_220_1798359360056_by6fxauuy",
+        "pinName": "1",
+        "x": 314.58074398222266,
+        "y": 109.99432697258715
+      },
+      "end": {
+        "componentId": "led_1798359335455_ox1xcam41",
+        "pinName": "C",
+        "x": 314.6038579013758,
+        "y": 57.38267382155875
+      },
+      "color": "#8B4513",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 157.65,
+          "y": 254.81869821264507
+        },
+        {
+          "x": 352.6908463309308,
+          "y": 254.81869821264507
+        },
+        {
+          "x": 352.6908463309308,
+          "y": 61.84556987903979
+        }
+      ],
+      "id": "wire-1798359497419",
+      "start": {
+        "componentId": "lolin-s3-mini",
+        "pinName": "15",
+        "x": 157.65,
+        "y": 176.75
+      },
+      "end": {
+        "componentId": "led_1798359335455_ox1xcam41",
+        "pinName": "A",
+        "x": 324.6038579013758,
+        "y": 57.38267382155875
+      },
+      "color": "#22c55e",
+      "autoRouted": false
+    }
+  ],
+  "activeBoardId": "lolin-s3-mini"
+}
