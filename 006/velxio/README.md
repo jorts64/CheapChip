@@ -1,4 +1,4 @@
-# Adaptaciones para la placa LOLIN S3 mini en Velxio de los programas del Curso de Programación MicroPython con S2 mini
+# Adaptaciones de los programas del curso de programación MicroPython
 
 * [Control remoto por MQTT (simple)](https://velxio.dev/project/36d6c6f9-e0b1-4b1e-a504-8d7806375135)
 * [Control remoto por MQTT (pareja)](https://velxio.dev/project/e06bd9aa-9e70-4eba-8631-342687a7a5f6)
